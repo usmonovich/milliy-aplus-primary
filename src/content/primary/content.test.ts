@@ -324,3 +324,49 @@ describe('academy lesson quality', () => {
     for (const l of ACADEMY) for (const r of l.requires ?? []) expect(ids.has(r), `${l.id} requires ${r}`).toBe(true);
   });
 });
+
+describe('batch 8: per-lesson standard, sources and claim registry', () => {
+  it('every batch-8 lesson individually has the full lesson structure', async () => {
+    const { ACADEMY, BATCH8_IDS } = await import('./academy');
+    for (const l of ACADEMY.filter((x) => BATCH8_IDS.has(x.id))) {
+      const kinds = l.blocks.map((b) => b.kind);
+      const has = (k: string) => kinds.includes(k as never);
+      for (const k of ['intro', 'definition', 'explain', 'rule', 'mistake', 'apply', 'method', 'summary', 'try'])
+        expect(has(k), `${l.id} has no ${k} block`).toBe(true);
+      expect(kinds.filter((k) => k === 'example').length, `${l.id} examples`).toBeGreaterThanOrEqual(3);
+      expect(kinds.filter((k) => k === 'table' || k === 'interactive' || k === 'formula').length, `${l.id} visual`).toBeGreaterThanOrEqual(1);
+      expect(l.check.length, `${l.id} checks`).toBeGreaterThanOrEqual(5);
+      expect(l.sourceIds.length, `${l.id} sources`).toBeGreaterThanOrEqual(1);
+      for (const b of l.blocks) if (b.kind === 'example') expect(b.steps.length, `${l.id} example steps`).toBeGreaterThanOrEqual(2);
+    }
+  });
+  it('source verification levels are consistent', () => {
+    for (const s of SOURCES) {
+      if (s.level === 'reviewed') {
+        expect(s.accessed && !!s.url && !!s.checkedAt && !!s.sections, `${s.id}: reviewed needs accessed, url, checkedAt, sections`).toBe(true);
+      }
+      if (s.level === 'accessed') expect(s.accessed && !!s.url && !!s.checkedAt, `${s.id}: accessed needs url and checkedAt`).toBe(true);
+      if (s.level === 'listed') expect(s.accessed, `${s.id}: listed cannot be accessed`).toBe(false);
+      if (s.accessed) expect(!!s.url, `${s.id}: accessed source without url`).toBe(true);
+    }
+    expect(new Set(SOURCES.map((s) => s.id)).size).toBe(SOURCES.length);
+  });
+  it('claim registry: lessons and sources exist, supported claims rest on reviewed sources, each batch-8 lesson is covered', async () => {
+    const { ACADEMY, BATCH8_IDS } = await import('./academy');
+    const { CLAIMS } = await import('./academy/claims');
+    const ids = new Set(ACADEMY.map((l) => l.id));
+    expect(new Set(CLAIMS.map((c) => c.id)).size).toBe(CLAIMS.length);
+    for (const c of CLAIMS) {
+      expect(ids.has(c.lesson), `${c.id}: unknown lesson ${c.lesson}`).toBe(true);
+      for (const s of c.sourceIds) expect(!!SOURCES.find((x) => x.id === s), `${c.id}: unknown source ${s}`).toBe(true);
+      if (c.status === 'supported')
+        expect(c.sourceIds.some((s) => SOURCES.find((x) => x.id === s)?.level === 'reviewed'), `${c.id}: supported without a reviewed source`).toBe(true);
+      if (c.status !== 'supported') expect(!!c.note, `${c.id}: ${c.status} claim needs a note`).toBe(true);
+    }
+    for (const id of BATCH8_IDS) {
+      const cs = CLAIMS.filter((c) => c.lesson === id);
+      expect(cs.length, `${id}: fewer than 2 registered claims`).toBeGreaterThanOrEqual(2);
+      expect(cs.some((c) => c.status === 'supported'), `${id}: no supported claim`).toBe(true);
+    }
+  });
+});

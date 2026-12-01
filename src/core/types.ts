@@ -146,6 +146,25 @@ export interface Source {
   /** Whether the full text was actually read when building this app. */
   accessed: boolean;
   checkedAt?: string;
+  /**
+   * Verification depth (v0.8+): 'listed' — catalogue entry only; 'accessed' — the page/document was opened;
+   * 'reviewed' — the relevant sections were actually read (then `sections` names them). Absent = derived from `accessed`.
+   */
+  level?: 'listed' | 'accessed' | 'reviewed';
+  /** Exact pages, sections or paragraphs that were reviewed. */
+  sections?: string;
+}
+
+/** A specific lesson claim and the evidence behind it (v0.8+ source-verification registry). */
+export interface Claim {
+  id: string;
+  lesson: string;
+  /** Short statement of the claim as taught. */
+  claim: string;
+  /** supported — confirmed in a reviewed source; cautious — taught with hedged wording; unresolved — open question. */
+  status: 'supported' | 'cautious' | 'unresolved';
+  sourceIds: string[];
+  note?: string;
 }
 
 export interface ScenarioOption {

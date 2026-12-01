@@ -9,6 +9,12 @@ import { RU4_SOURCES } from './academy/ru4src';
 import { UZ4_SOURCES } from './academy/uz4src';
 import { PED4_SOURCES } from './academy/ped4src';
 import { PSY4_SOURCES } from './academy/psy4src';
+import { READ5_SOURCES } from './academy/read5src';
+import { MATH5_SOURCES } from './academy/math5src';
+import { RU5_SOURCES } from './academy/ru5src';
+import { UZ5_SOURCES } from './academy/uz5src';
+import { PED5_SOURCES } from './academy/ped5src';
+import { PSY5_SOURCES } from './academy/psy5src';
 
 const CHECKED = '2026-11-24';
 
@@ -66,6 +72,7 @@ export const SOURCES: Source[] = [
   { id: 'ru-lvov', kind: 'textbook', accessed: false, author: 'Львов М.Р., Горецкий В.Г., Сосновская О.В.', title: 'Методика преподавания русского языка в начальных классах' },
   { id: 'ru-ramzaeva', kind: 'textbook', accessed: false, author: 'Рамзаева Т.Г.', title: 'Методика обучения русскому языку в начальных классах' },
   ...READ4_SOURCES, ...MATH4_SOURCES, ...RU4_SOURCES, ...UZ4_SOURCES, ...PED4_SOURCES, ...PSY4_SOURCES,
+  ...READ5_SOURCES, ...MATH5_SOURCES, ...RU5_SOURCES, ...UZ5_SOURCES, ...PED5_SOURCES, ...PSY5_SOURCES,
 ];
 
 export const sourceById = (id: string) => SOURCES.find((s) => s.id === id);
