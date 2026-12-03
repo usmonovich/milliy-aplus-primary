@@ -1,0 +1,1590 @@
+{
+ "app": "milliy-aplus-primary",
+ "exportedAt": "2026-11-24T18:00:00.000Z",
+ "state": {
+  "v": 1,
+  "settings": {
+   "uiLang": "uz",
+   "examLang": "uz",
+   "theme": "dark",
+   "fontScale": 1.1,
+   "reduceMotion": true,
+   "reminder": "20:30",
+   "haptics": false,
+   "reviewer": true
+  },
+  "profile": {
+   "onboarded": true,
+   "experience": 3,
+   "selfLevel": 2,
+   "target": "A",
+   "examDate": "2027-01-15",
+   "minutes": 90,
+   "mode": 2,
+   "diagnosticDone": true,
+   "prep": "aplus"
+  },
+  "stats": {
+   "1.1.1": {
+    "attempts": 6,
+    "correct": 4,
+    "ewma": 0.62,
+    "lastDay": "2026-11-24"
+   },
+   "1.1.6": {
+    "attempts": 3,
+    "correct": 1,
+    "ewma": 0.41,
+    "lastDay": "2026-11-23"
+   },
+   "2.1.2": {
+    "attempts": 5,
+    "correct": 5,
+    "ewma": 0.97,
+    "lastDay": "2026-11-24"
+   },
+   "2.2.7": {
+    "attempts": 4,
+    "correct": 2,
+    "ewma": 0.45,
+    "lastDay": "2026-11-22"
+   },
+   "3.1.1": {
+    "attempts": 2,
+    "correct": 2,
+    "ewma": 1,
+    "lastDay": "2026-11-21"
+   }
+  },
+  "srs": {
+   "q:a-uz-uu-c2": {
+    "key": "q:a-uz-uu-c2",
+    "box": 0,
+    "due": "2026-11-24",
+    "streak": 0,
+    "lapses": 2,
+    "lastSeen": "2026-11-23"
+   },
+   "q:p1uz-12a": {
+    "key": "q:p1uz-12a",
+    "box": 3,
+    "due": "2026-12-01",
+    "streak": 3,
+    "lapses": 1,
+    "lastSeen": "2026-11-24"
+   },
+   "q:gen-2.2.7-practice-41-41": {
+    "key": "q:gen-2.2.7-practice-41-41",
+    "box": 1,
+    "due": "2026-11-23",
+    "streak": 1,
+    "lapses": 1,
+    "lastSeen": "2026-11-22"
+   },
+   "c:1.1.1": {
+    "key": "c:1.1.1",
+    "box": 2,
+    "due": "2026-11-27",
+    "streak": 2,
+    "lapses": 1,
+    "lastSeen": "2026-11-24"
+   },
+   "c:1.1.6": {
+    "key": "c:1.1.6",
+    "box": 0,
+    "due": "2026-11-24",
+    "streak": 0,
+    "lapses": 2,
+    "lastSeen": "2026-11-23"
+   },
+   "c:2.1.2": {
+    "key": "c:2.1.2",
+    "box": 4,
+    "due": "2026-12-10",
+    "streak": 5,
+    "lapses": 0,
+    "lastSeen": "2026-11-24"
+   },
+   "c:2.2.7": {
+    "key": "c:2.2.7",
+    "box": 1,
+    "due": "2026-11-23",
+    "streak": 1,
+    "lapses": 1,
+    "lastSeen": "2026-11-22"
+   },
+   "c:3.1.1": {
+    "key": "c:3.1.1",
+    "box": 2,
+    "due": "2026-11-24",
+    "streak": 2,
+    "lapses": 0,
+    "lastSeen": "2026-11-21"
+   }
+  },
+  "mistakes": {
+   "a-uz-uu-c2": {
+    "qid": "a-uz-uu-c2",
+    "code": "1.1.6",
+    "count": 2,
+    "last": "2026-11-23",
+    "lastAnswer": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "resolved": false
+   },
+   "p1uz-12a": {
+    "qid": "p1uz-12a",
+    "code": "1.2.2",
+    "count": 1,
+    "last": "2026-11-24",
+    "lastAnswer": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "resolved": true
+   },
+   "gen-2.2.7-practice-41-41": {
+    "qid": "gen-2.2.7-practice-41-41",
+    "code": "2.2.7",
+    "count": 1,
+    "last": "2026-11-22",
+    "lastAnswer": {
+     "kind": "open",
+     "value": "12"
+    },
+    "resolved": false
+   }
+  },
+  "answerLog": [
+   {
+    "day": "2026-11-20",
+    "code": "1.1.1",
+    "ok": true,
+    "ms": 21000,
+    "type": "Y-1"
+   },
+   {
+    "day": "2026-11-21",
+    "code": "3.1.1",
+    "ok": true,
+    "ms": 18000,
+    "type": "Y-1"
+   },
+   {
+    "day": "2026-11-21",
+    "code": "3.1.1",
+    "ok": true,
+    "ms": 15000,
+    "type": "Y-1"
+   },
+   {
+    "day": "2026-11-22",
+    "code": "2.2.7",
+    "ok": false,
+    "ms": 64000,
+    "type": "O-1"
+   },
+   {
+    "day": "2026-11-23",
+    "code": "1.1.6",
+    "ok": false,
+    "ms": 30000,
+    "type": "Y-1"
+   },
+   {
+    "day": "2026-11-24",
+    "code": "2.1.2",
+    "ok": true,
+    "ms": 40000,
+    "type": "O-1"
+   },
+   {
+    "day": "2026-11-24",
+    "code": "1.2.2",
+    "ok": true,
+    "ms": 25000,
+    "type": "V-Y-1"
+   }
+  ],
+  "activeDays": [
+   "2026-11-20",
+   "2026-11-21",
+   "2026-11-22",
+   "2026-11-23",
+   "2026-11-24"
+  ],
+  "xp": 1480,
+  "achievements": [
+   "first",
+   "mock"
+  ],
+  "attempts": [
+   {
+    "id": "section-1763629200000",
+    "kind": "section",
+    "variant": 1,
+    "section": 1,
+    "lang": "uz",
+    "qids": [
+     "s1uz-v1-111",
+     "s1uz-v1-112",
+     "s1uz-v1-113",
+     "s1uz-v1-114",
+     "s1uz-v1-115",
+     "s1uz-v1-116",
+     "s1uz-v1-117",
+     "s1uz-v1-121",
+     "s1uz-v1-122",
+     "s1uz-v1-123",
+     "s1uz-v1-124",
+     "s1uz-v1-125",
+     "s1uz-v1-126",
+     "s1uz-v1-127",
+     "s1uz-v1-128",
+     "s1uz-v1-131",
+     "s1uz-v1-132",
+     "s1uz-v1-133",
+     "s1uz-v1-134",
+     "s1uz-v1-135",
+     "s1uz-v1-136",
+     "s1uz-v1-137",
+     "s1uz-v1-138",
+     "s1uz-v1-141",
+     "s1uz-v1-142",
+     "s1uz-v1-143",
+     "s1uz-v1-144",
+     "s1uz-v1-145"
+    ],
+    "startedAt": 1795165200000,
+    "endAt": 1795168800000,
+    "answers": {
+     "s1uz-v1-111": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s1uz-v1-112": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-113": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s1uz-v1-114": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-115": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s1uz-v1-116": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-117": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s1uz-v1-121": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-122": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-123": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s1uz-v1-124": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s1uz-v1-125": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s1uz-v1-126": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s1uz-v1-127": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s1uz-v1-128": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-131": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-132": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s1uz-v1-133": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s1uz-v1-134": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-135": {
+      "kind": "open",
+      "value": "xxx"
+     },
+     "s1uz-v1-136": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s1uz-v1-137": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-138": {
+      "kind": "open",
+      "value": "bayon"
+     },
+     "s1uz-v1-141": {
+      "kind": "match",
+      "value": {}
+     },
+     "s1uz-v1-142": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s1uz-v1-143": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-144": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s1uz-v1-145": {
+      "kind": "open",
+      "value": "xxx"
+     }
+    },
+    "flags": [
+     "s1uz-v1-114"
+    ],
+    "current": 27,
+    "finishedAt": 1795168200000,
+    "report": {
+     "correct": 21,
+     "total": 30,
+     "percent": 70,
+     "bySection": {
+      "1": {
+       "correct": 21,
+       "total": 30
+      }
+     },
+     "byType": {
+      "Y-1": {
+       "correct": 5,
+       "total": 6
+      },
+      "V-Y-1": {
+       "correct": 15,
+       "total": 18
+      },
+      "O-1": {
+       "correct": 1,
+       "total": 3
+      },
+      "Y-2": {
+       "correct": 0,
+       "total": 3
+      }
+     },
+     "byCode": {
+      "1.1.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.4": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.1.5": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.6": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.7": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.1": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.2.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.5": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.2.6": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.7": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.8": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.1": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.3.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.5": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.3.6": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.7": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.8": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.4.1": {
+       "correct": 0,
+       "total": 3
+      },
+      "1.4.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.4.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.4.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.4.5": {
+       "correct": 0,
+       "total": 1
+      }
+     }
+    },
+    "timedOut": false
+   },
+   {
+    "id": "full-1763715600000",
+    "kind": "full",
+    "variant": 1,
+    "lang": "uz",
+    "qids": [
+     "s1uz-v1-111",
+     "s1uz-v1-112",
+     "s1uz-v1-113",
+     "s1uz-v1-114",
+     "s1uz-v1-115",
+     "s1uz-v1-116",
+     "s1uz-v1-117",
+     "s1uz-v1-121",
+     "s1uz-v1-122",
+     "s1uz-v1-123",
+     "s1uz-v1-124",
+     "s1uz-v1-125",
+     "s1uz-v1-126",
+     "s1uz-v1-127",
+     "s1uz-v1-128",
+     "s1uz-v1-131",
+     "s1uz-v1-132",
+     "s1uz-v1-133",
+     "s1uz-v1-134",
+     "s1uz-v1-135",
+     "s1uz-v1-136",
+     "s1uz-v1-137",
+     "s1uz-v1-138",
+     "s1uz-v1-141",
+     "s1uz-v1-142",
+     "s1uz-v1-143",
+     "s1uz-v1-144",
+     "s1uz-v1-145",
+     "s2-v1-211",
+     "s2-v1-212",
+     "s2-v1-213",
+     "s2-v1-214",
+     "s2-v1-215",
+     "s2-v1-216",
+     "s2-v1-217",
+     "s2-v1-218",
+     "s2-v1-219",
+     "s2-v1-2110",
+     "s2-v1-2111",
+     "s2-v1-221",
+     "s2-v1-222",
+     "s2-v1-223",
+     "s2-v1-224",
+     "s2-v1-225",
+     "gen-2.2.6-exam-1000",
+     "gen-2.2.7-exam-1000",
+     "gen-2.2.8-exam-1000",
+     "s2-v1-231",
+     "s2-v1-232",
+     "s2-v1-233",
+     "gen-2.3.4-exam-1000",
+     "s2-v1-235",
+     "s2-v1-236",
+     "s2-v1-237",
+     "gen-2.3.8-exam-1000",
+     "s2-v1-239",
+     "s3-v1-311",
+     "s3-v1-312",
+     "s3-v1-313",
+     "s3-v1-314",
+     "s3-v1-315",
+     "s3-v1-321",
+     "s3-v1-322",
+     "s3-v1-323",
+     "s3-v1-324",
+     "s3-v1-325",
+     "s3-v1-331",
+     "s3-v1-332",
+     "s3-v1-333",
+     "s3-v1-334",
+     "s3-v1-335",
+     "s3-v1-341",
+     "s3-v1-342",
+     "s3-v1-343",
+     "s3-v1-344",
+     "s3-v1-345",
+     "s3-v1-346",
+     "s3-v1-347",
+     "s3-v1-351",
+     "s3-v1-352",
+     "s3-v1-353",
+     "s3-v1-354",
+     "s3-v1-361",
+     "s3-v1-362",
+     "s3-v1-363",
+     "s3-v1-364"
+    ],
+    "startedAt": 1795251600000,
+    "endAt": 1795262400000,
+    "answers": {
+     "s1uz-v1-111": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s1uz-v1-112": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-113": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s1uz-v1-114": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s1uz-v1-115": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-116": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-121": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s1uz-v1-122": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-123": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-124": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s1uz-v1-125": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-126": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s1uz-v1-128": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s1uz-v1-131": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s1uz-v1-132": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s1uz-v1-133": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s1uz-v1-134": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-135": {
+      "kind": "open",
+      "value": "xxx"
+     },
+     "s1uz-v1-137": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-138": {
+      "kind": "open",
+      "value": "bayon"
+     },
+     "s1uz-v1-141": {
+      "kind": "match",
+      "value": {
+       "1": "C",
+       "2": "E",
+       "3": "A"
+      }
+     },
+     "s1uz-v1-142": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-143": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s1uz-v1-144": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s2-v1-211": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s2-v1-212": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s2-v1-213": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s2-v1-214": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s2-v1-215": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s2-v1-216": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s2-v1-218": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s2-v1-219": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s2-v1-2110": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s2-v1-2111": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s2-v1-221": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s2-v1-222": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s2-v1-224": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s2-v1-225": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "gen-2.2.6-exam-1000": {
+      "kind": "open",
+      "value": "xxx"
+     },
+     "gen-2.2.7-exam-1000": {
+      "kind": "open",
+      "value": "215"
+     },
+     "gen-2.2.8-exam-1000": {
+      "kind": "match",
+      "value": {
+       "1": "B",
+       "2": "A",
+       "3": "C"
+      }
+     },
+     "s2-v1-231": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s2-v1-233": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "gen-2.3.4-exam-1000": {
+      "kind": "open",
+      "value": "8"
+     },
+     "s2-v1-235": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s2-v1-236": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s2-v1-237": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "gen-2.3.8-exam-1000": {
+      "kind": "open",
+      "value": "xxx"
+     },
+     "s3-v1-311": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s3-v1-312": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s3-v1-313": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s3-v1-314": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s3-v1-315": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s3-v1-321": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s3-v1-323": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s3-v1-324": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s3-v1-325": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s3-v1-331": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s3-v1-332": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s3-v1-333": {
+      "kind": "choice",
+      "value": "C"
+     },
+     "s3-v1-335": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s3-v1-341": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s3-v1-342": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s3-v1-343": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s3-v1-344": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s3-v1-345": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s3-v1-347": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s3-v1-351": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s3-v1-352": {
+      "kind": "choice",
+      "value": "A"
+     },
+     "s3-v1-353": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s3-v1-354": {
+      "kind": "choice",
+      "value": "D"
+     },
+     "s3-v1-361": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s3-v1-363": {
+      "kind": "choice",
+      "value": "B"
+     },
+     "s3-v1-364": {
+      "kind": "choice",
+      "value": "D"
+     }
+    },
+    "flags": [],
+    "current": 85,
+    "finishedAt": 1795260600000,
+    "report": {
+     "correct": 63,
+     "total": 90,
+     "percent": 70,
+     "bySection": {
+      "1": {
+       "correct": 21,
+       "total": 30
+      },
+      "2": {
+       "correct": 21,
+       "total": 30
+      },
+      "3": {
+       "correct": 21,
+       "total": 30
+      }
+     },
+     "byType": {
+      "Y-1": {
+       "correct": 15,
+       "total": 18
+      },
+      "V-Y-1": {
+       "correct": 39,
+       "total": 59
+      },
+      "O-1": {
+       "correct": 3,
+       "total": 7
+      },
+      "Y-2": {
+       "correct": 6,
+       "total": 6
+      }
+     },
+     "byCode": {
+      "1.1.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.5": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.1.6": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.1.7": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.2.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.3": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.2.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.5": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.6": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.2.7": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.2.8": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.3.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.5": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.3.6": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.3.7": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.3.8": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.4.1": {
+       "correct": 3,
+       "total": 3
+      },
+      "1.4.2": {
+       "correct": 0,
+       "total": 1
+      },
+      "1.4.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.4.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "1.4.5": {
+       "correct": 0,
+       "total": 1
+      },
+      "2.1.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.1.2": {
+       "correct": 0,
+       "total": 1
+      },
+      "2.1.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.1.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.1.5": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.1.6": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.1.7": {
+       "correct": 0,
+       "total": 1
+      },
+      "2.1.8": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.1.9": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.1.10": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.1.11": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.2.1": {
+       "correct": 0,
+       "total": 1
+      },
+      "2.2.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.2.3": {
+       "correct": 0,
+       "total": 1
+      },
+      "2.2.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.2.5": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.2.6": {
+       "correct": 0,
+       "total": 1
+      },
+      "2.2.7": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.2.8": {
+       "correct": 3,
+       "total": 3
+      },
+      "2.3.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.3.2": {
+       "correct": 0,
+       "total": 1
+      },
+      "2.3.3": {
+       "correct": 0,
+       "total": 1
+      },
+      "2.3.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.3.5": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.3.6": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.3.7": {
+       "correct": 1,
+       "total": 1
+      },
+      "2.3.8": {
+       "correct": 0,
+       "total": 1
+      },
+      "2.3.9": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.1.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.1.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.1.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.1.4": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.1.5": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.2.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.2.2": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.2.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.2.4": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.2.5": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.3.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.3.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.3.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.3.4": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.3.5": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.4.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.4.2": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.4.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.4.4": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.4.5": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.4.6": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.4.7": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.5.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.5.2": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.5.3": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.5.4": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.6.1": {
+       "correct": 1,
+       "total": 1
+      },
+      "3.6.2": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.6.3": {
+       "correct": 0,
+       "total": 1
+      },
+      "3.6.4": {
+       "correct": 1,
+       "total": 1
+      }
+     }
+    },
+    "timedOut": false
+   }
+  ],
+  "activeExam": {
+   "id": "untimed-1763974800000",
+   "kind": "untimed",
+   "variant": 2,
+   "lang": "uz",
+   "qids": [
+    "s1uz-v2-111",
+    "s1uz-v2-112",
+    "s1uz-v2-113",
+    "s1uz-v2-114",
+    "s1uz-v2-115",
+    "s1uz-v2-116",
+    "s1uz-v2-117",
+    "s1uz-v2-121",
+    "s1uz-v2-122",
+    "s1uz-v2-123",
+    "s1uz-v2-124",
+    "s1uz-v2-125",
+    "s1uz-v2-126",
+    "s1uz-v2-127",
+    "s1uz-v2-128",
+    "s1uz-v2-131",
+    "s1uz-v2-132",
+    "s1uz-v2-133",
+    "s1uz-v2-134",
+    "s1uz-v2-135",
+    "s1uz-v2-136",
+    "s1uz-v2-137",
+    "s1uz-v2-138",
+    "s1uz-v2-141",
+    "s1uz-v2-142",
+    "s1uz-v2-143",
+    "s1uz-v2-144",
+    "s1uz-v2-145",
+    "s2-v2-211",
+    "s2-v2-212",
+    "s2-v2-213",
+    "s2-v2-214",
+    "s2-v2-215",
+    "s2-v2-216",
+    "s2-v2-217",
+    "s2-v2-218",
+    "s2-v2-219",
+    "s2-v2-2110",
+    "s2-v2-2111",
+    "s2-v2-221",
+    "s2-v2-222",
+    "s2-v2-223",
+    "s2-v2-224",
+    "s2-v2-225",
+    "gen-2.2.6-exam-1001",
+    "gen-2.2.7-exam-1001",
+    "gen-2.2.8-exam-1001",
+    "s2-v2-231",
+    "s2-v2-232",
+    "s2-v2-233",
+    "gen-2.3.4-exam-1001",
+    "s2-v2-235",
+    "s2-v2-236",
+    "s2-v2-237",
+    "gen-2.3.8-exam-1001",
+    "s2-v2-239",
+    "s3-v2-311",
+    "s3-v2-312",
+    "s3-v2-313",
+    "s3-v2-314",
+    "s3-v2-315",
+    "s3-v2-321",
+    "s3-v2-322",
+    "s3-v2-323",
+    "s3-v2-324",
+    "s3-v2-325",
+    "s3-v2-331",
+    "s3-v2-332",
+    "s3-v2-333",
+    "s3-v2-334",
+    "s3-v2-335",
+    "s3-v2-341",
+    "s3-v2-342",
+    "s3-v2-343",
+    "s3-v2-344",
+    "s3-v2-345",
+    "s3-v2-346",
+    "s3-v2-347",
+    "s3-v2-351",
+    "s3-v2-352",
+    "s3-v2-353",
+    "s3-v2-354",
+    "s3-v2-361",
+    "s3-v2-362",
+    "s3-v2-363",
+    "s3-v2-364"
+   ],
+   "startedAt": 1795510800000,
+   "endAt": null,
+   "answers": {
+    "s1uz-v2-111": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-112": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-113": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "s1uz-v2-114": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-115": {
+     "kind": "choice",
+     "value": "B"
+    },
+    "s1uz-v2-116": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-117": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-121": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "s1uz-v2-122": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-123": {
+     "kind": "choice",
+     "value": "B"
+    },
+    "s1uz-v2-124": {
+     "kind": "choice",
+     "value": "B"
+    },
+    "s1uz-v2-125": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "s1uz-v2-126": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-127": {
+     "kind": "choice",
+     "value": "B"
+    },
+    "s1uz-v2-128": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-131": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-132": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "s1uz-v2-133": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-134": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "s1uz-v2-135": {
+     "kind": "open",
+     "value": "antonim orqali"
+    }
+   },
+   "flags": [
+    "s1uz-v2-116",
+    "s1uz-v2-126"
+   ],
+   "current": 20
+  },
+  "lessonsDone": {
+   "L2.1": "2026-11-20",
+   "L3.1": "2026-11-21",
+   "L1.1-uz": "2026-11-22"
+  },
+  "favorites": [
+   "smart",
+   "formative",
+   "rubric"
+  ],
+  "simBest": {
+   "sim-mixed-pace": 3,
+   "sim-conflict": 2
+  },
+  "dailyDone": {
+   "2026-11-24": [
+    "review",
+    "practice"
+   ]
+  },
+  "lastNotified": "2026-11-24",
+  "program": {
+   "length": 60,
+   "start": "2026-11-20"
+  },
+  "quizzes": {
+   "2026-11-23": {
+    "correct": 4,
+    "total": 5
+   },
+   "2026-11-24": {
+    "correct": 5,
+    "total": 5
+   }
+  },
+  "stars": {
+   "L2.1": 3,
+   "L3.1": 2,
+   "L1.1-uz": 1
+  },
+  "checkpoints": {
+   "F": 92,
+   "C": 75
+  },
+  "reports": [
+   {
+    "id": "r-1763888400000",
+    "at": "2026-11-23T09:00:00.000Z",
+    "category": "answer",
+    "qid": "a-r-in-c3",
+    "text": "Javob kaliti shubhali"
+   }
+  ],
+  "reviews": {
+   "a-m-pv-c1": {
+    "status": "ok",
+    "at": "2026-11-22"
+   },
+   "a-y-me-c2": {
+    "status": "issue",
+    "note": "Variant B ham mumkin",
+    "at": "2026-11-23"
+   }
+  },
+  "academy": {
+   "uz-unli-undosh": {
+    "best": 100,
+    "done": "2026-11-20"
+   },
+   "math-place-value": {
+    "best": 80,
+    "done": "2026-11-21"
+   },
+   "read-inference": {
+    "best": 60,
+    "done": "2026-11-22"
+   },
+   "ped-goals": {
+    "best": 40
+   },
+   "psy-memory": {
+    "best": 20
+   },
+   "ru-vowels-consonants": {
+    "best": 100,
+    "done": "2026-11-24"
+   }
+  },
+  "lastBackup": "2026-11-20",
+  "seenMissed": "2026-11-23"
+ }
+}

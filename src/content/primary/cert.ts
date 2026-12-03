@@ -18,7 +18,7 @@ export const CERT_FACTS: CertFact[] = [
     ["Maktabgacha va maktab ta'limi vazirligi tizimidagi umumiy o'rta ta'lim maktablarida ishlaydigan boshlang'ich sinf o'qituvchilari (Nizom, 1–2-bandlar).", 'Учителя начальных классов общеобразовательных школ системы Министерства дошкольного и школьного образования (Положение, п. 1–2).'],
     'res411'),
   f(['Format', 'Формат'],
-    ["90 ta topshiriq, 180 daqiqa, kompyuterda. 3 qism × 30: ona tili va o'qish savodxonligi; matematika; pedagogik mahorat. Turlar: Y-1 (18), V-Y-1 (59), Y-2 (6), O-1 (7).", '90 заданий, 180 минут, на компьютере. 3 части × 30: язык и читательская грамотность; математика; педагогическое мастерство. Типы: Y-1 (18), V-Y-1 (59), Y-2 (6), O-1 (7).'],
+    ["90 ta topshiriq, 180 daqiqa (o'tkazish shakli va sanasi — UZBMB rasmiy e'lonida). 3 qism × 30: ona tili va o'qish savodxonligi; matematika; pedagogik mahorat. Turlar: Y-1 (18), V-Y-1 (59), Y-2 (6), O-1 (7).", '90 заданий, 180 минут (форма проведения и дата — в официальном объявлении UZBMB). 3 части × 30: язык и читательская грамотность; математика; педагогическое мастерство. Типы: Y-1 (18), V-Y-1 (59), Y-2 (6), O-1 (7).'],
     'spec2026'),
   f(['Daraja chegaralari', 'Пороги уровней'],
     ["A+ — 70 balldan yuqori; A — 65–69,9; B+ — 60–64,9; B — 55–59,9; C+ — 50–54,9; C — 46–49,9 (Nizom, 5-band). Ball Rash modeli bo'yicha hisoblanadi — to'g'ri javoblar soni yoki foiz emas.", 'A+ — выше 70 баллов; A — 65–69,9; B+ — 60–64,9; B — 55–59,9; C+ — 50–54,9; C — 46–49,9 (Положение, п. 5). Балл рассчитывается по модели Раша — это не число верных ответов и не процент.'],
