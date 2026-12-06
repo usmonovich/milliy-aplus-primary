@@ -4,6 +4,7 @@
 import { useState, type ReactNode } from 'react';
 import type { Locale } from '../../core/types';
 import { GENRE_PCT, GENRE_PUPILS, ICON_KEY, MONTH_BOOKS } from '../../content/primary/academy/read4';
+import { AUTUMN, BIRDS_REL, BIRDS_RU, BIRDS_UZ, CLOCK_RU, CLOCK_T, CLOCK_UZ, DAYS, DROP, WATER, type Fig } from '../../content/primary/academy/read5';
 
 type W = (p: { lang: Locale }) => ReactNode;
 const t = (lang: Locale, uz: string, ru: string) => (lang === 'uz' ? uz : ru);
@@ -203,6 +204,164 @@ const ReadPhases: W = ({ lang }) => {
   );
 };
 
+/* ---------- Batch 8 ---------- */
+
+/** Infographic: tap a day to read litres and drops; switch the axis start (0 or 90) to see how a cut axis exaggerates. */
+const ReadInfographic: W = ({ lang }) => {
+  const [day, setDay] = useState<number | null>(null);
+  const [cut, setCut] = useState(false);
+  const base = cut ? 90 : 0, top = 220;
+  const h = (v: number) => Math.max(2, ((v - base) / (top - base)) * 100);
+  return (
+    <div>
+      <div className="mb-3 flex gap-2">
+        {[false, true].map((c) => (
+          <button key={String(c)} type="button" onClick={() => setCut(c)}
+            className={`min-h-[44px] flex-1 rounded-xl border px-2 text-base ${cut === c ? 'border-brand bg-brand-soft text-ink' : 'border-line bg-surface-2 text-ink-soft'}`}>
+            {c ? t(lang, 'Shkala 90 dan', 'Шкала от 90') : t(lang, 'Shkala 0 dan', 'Шкала от 0')}</button>
+        ))}
+      </div>
+      <div className="flex h-40 items-end gap-1 rounded-xl border border-line bg-surface-2 p-2">
+        {WATER.map((v, k) => (
+          <button key={k} type="button" onClick={() => setDay(k)} aria-label={DAYS[lang][k]}
+            className="flex h-full min-w-[44px] flex-1 flex-col items-center justify-end">
+            <span className={`w-full rounded-t-md ${day === k ? 'bg-brand' : 'bg-emerald'}`} style={{ height: `${h(v)}%` }} />
+            <span className="mt-1 text-xs text-ink-soft">{DAYS[lang][k].slice(0, 2)}</span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 rounded-xl bg-surface-2 p-2 text-sm text-ink">
+        {day === null
+          ? t(lang, "Kunni bosing: litr va tomchi belgilari soni chiqadi (1 tomchi = 30 l).", 'Нажмите на день: появятся литры и число значков-капель (1 капля = 30 л).')
+          : `${DAYS[lang][day]}: ${WATER[day]} ${t(lang, 'l', 'л')} = ${fmt(WATER[day] / DROP)} ${t(lang, 'tomchi', 'капли')}`}
+      </p>
+      <p className="mt-2 text-sm text-ink-soft">
+        {cut
+          ? t(lang, "O'q 90 dan boshlandi: chorshanba ustuni deyarli yo'qoldi, farqlar bo'rttirildi. Raqamlarni o'qing, ustun bo'yini emas.", 'Ось начинается с 90: столбик среды почти исчез, разница преувеличена. Читайте числа, а не высоту столбиков.')
+          : t(lang, "O'q 0 dan: ustunlar bo'yi qiymatlarga mutanosib.", 'Ось от 0: высота столбиков пропорциональна значениям.')}
+      </p>
+    </div>
+  );
+};
+
+/** Sequence: tap the sentences in the order the events happened (sentences describing the same moment may go in either order). */
+const ReadSequence: W = ({ lang }) => {
+  const [picked, setPicked] = useState<number[]>([]);
+  const [miss, setMiss] = useState<number | null>(null);
+  const S = lang === 'uz' ? CLOCK_UZ : CLOCK_RU;
+  const last = picked.length ? CLOCK_T[picked[picked.length - 1]] : -1;
+  const earliest = Math.min(...S.map((_, k) => k).filter((k) => !picked.includes(k)).map((k) => CLOCK_T[k]));
+  const tap = (k: number) => {
+    if (picked.includes(k)) return;
+    if (CLOCK_T[k] >= last && CLOCK_T[k] === earliest) { setPicked([...picked, k]); setMiss(null); } else setMiss(k);
+  };
+  const done = picked.length === S.length;
+  return (
+    <div>
+      <ul className="space-y-2">
+        {S.map((s, k) => {
+          const n = picked.indexOf(k);
+          return (
+            <li key={k}>
+              <button type="button" onClick={() => tap(k)}
+                className={`flex min-h-[44px] w-full items-start gap-2 rounded-xl border p-2 text-left text-base ${n >= 0 ? 'border-emerald bg-emerald-soft' : miss === k ? 'border-danger bg-danger-soft' : 'border-line bg-surface-2'}`}>
+                <span className="w-6 shrink-0 font-semibold text-ink">{n >= 0 ? n + 1 : `(${k + 1})`}</span><span className="text-ink">{s}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-2 text-sm text-ink-soft">
+        {done
+          ? t(lang, "Tayyor! Voqealar tartibi matn tartibidan farq qiladi: hikoya oxiridan boshlanib, orqaga qaytadi.", 'Готово! Порядок событий отличается от порядка в тексте: рассказ начинается с конца и возвращается назад.')
+          : miss !== null
+            ? t(lang, "Bu voqea keyinroq bo'lgan. Vaqt so'zlarini qidiring: «bir oy oldin», «o'shanda», «keyingi hafta».", 'Это случилось позже. Ищите слова времени: «месяц назад», «тогда», «на следующей неделе».')
+            : t(lang, "Eng birinchi bo'lgan voqeadan boshlang.", 'Начните с самого раннего события.')}
+      </p>
+      <button type="button" onClick={() => { setPicked([]); setMiss(null); }} className="mt-2 min-h-[44px] rounded-xl border border-line bg-surface-2 px-3 text-base text-ink-soft">
+        {t(lang, 'Qaytadan', 'Заново')}</button>
+    </div>
+  );
+};
+
+/** Relevance: pick a reading purpose, mark the sentences that serve it, then check. */
+const ReadRelevance: W = ({ lang }) => {
+  type P = keyof typeof BIRDS_REL;
+  const [p, setP] = useState<P>('feeder');
+  const [mark, setMark] = useState<number[]>([]);
+  const [shown, setShown] = useState(false);
+  const S = lang === 'uz' ? BIRDS_UZ : BIRDS_RU;
+  const goals: Record<P, string> = {
+    feeder: t(lang, 'Oziqlantirgich yasash', 'Сделать кормушку'),
+    food: t(lang, 'Nima bilan boqish', 'Чем кормить'),
+    why: t(lang, 'Nega yordam kerak', 'Зачем помогать'),
+  };
+  const key = BIRDS_REL[p];
+  const right = mark.filter((n) => key.includes(n)).length, extra = mark.filter((n) => !key.includes(n)).length;
+  return (
+    <div>
+      <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {(Object.keys(goals) as P[]).map((g) => (
+          <button key={g} type="button" onClick={() => { setP(g); setMark([]); setShown(false); }}
+            className={`min-h-[44px] rounded-xl border px-2 text-base ${p === g ? 'border-brand bg-brand-soft text-ink' : 'border-line bg-surface-2 text-ink-soft'}`}>{goals[g]}</button>
+        ))}
+      </div>
+      <ul className="space-y-2">
+        {S.map((s, k) => {
+          const n = k + 1, on = mark.includes(n), good = shown && key.includes(n), bad = shown && on && !key.includes(n);
+          return (
+            <li key={k}>
+              <button type="button" onClick={() => { setShown(false); setMark(on ? mark.filter((x) => x !== n) : [...mark, n]); }}
+                className={`flex min-h-[44px] w-full gap-2 rounded-xl border p-2 text-left text-base ${bad ? 'border-danger bg-danger-soft' : good ? 'border-emerald bg-emerald-soft' : on ? 'border-brand bg-brand-soft' : 'border-line bg-surface-2'}`}>
+                <span className="w-6 shrink-0 font-semibold">({n})</span><span className="text-ink">{s}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <button type="button" onClick={() => setShown(true)} className="mt-3 min-h-[44px] w-full rounded-xl border border-brand bg-brand-soft px-3 text-base text-ink">
+        {t(lang, 'Tekshirish', 'Проверить')}</button>
+      {shown && (
+        <p className={`mt-2 rounded-xl p-2 text-sm ${right === key.length && extra === 0 ? 'bg-emerald-soft' : 'bg-surface-2'}`}>
+          {t(lang, 'Kerakli', 'Нужных')}: <b>{right}/{key.length}</b>, {t(lang, 'ortiqcha', 'лишних')}: <b>{extra}</b>.{' '}
+          {t(lang, "Har bir gapga savol bering: «Bu maqsadimga yordam beradimi?»", 'Задайте каждому предложению вопрос: «Помогает ли это моей цели?»')}
+        </p>
+      )}
+    </div>
+  );
+};
+
+/** Figurative language: classify each sentence as simile, personification, epithet or hyperbole. */
+const ReadFigure: W = ({ lang }) => {
+  const [ans, setAns] = useState<(Fig | null)[]>(AUTUMN.map(() => null));
+  const names: [Fig, string][] = [
+    ['simile', t(lang, "O'xshatish", 'Сравнение')], ['person', t(lang, 'Jonlantirish', 'Олицетворение')],
+    ['epithet', t(lang, 'Sifatlash', 'Эпитет')], ['hyper', t(lang, "Mubolag'a", 'Гипербола')],
+  ];
+  const done = ans.filter((a, k) => a === AUTUMN[k].f).length;
+  return (
+    <div>
+      <ul className="space-y-2">
+        {AUTUMN.map((a, k) => (
+          <li key={k} className="rounded-xl border border-line bg-surface-2 p-2">
+            <div className="mb-1 text-base text-ink">{a[lang]}</div>
+            <div className="grid grid-cols-2 gap-1">
+              {names.map(([f, n]) => {
+                const chosen = ans[k] === f, good = chosen && f === a.f, bad = chosen && f !== a.f;
+                return <button key={f} type="button" onClick={() => setAns(ans.map((x, i) => (i === k ? f : x)))}
+                  className={`min-h-[44px] rounded-lg border px-1 text-base ${good ? 'border-emerald bg-emerald-soft' : bad ? 'border-danger bg-danger-soft' : 'border-line bg-surface'}`}>{n}</button>;
+              })}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm text-ink-soft">{t(lang, "To'g'ri", 'Верно')}: <b>{done}/{AUTUMN.length}</b>.{' '}
+        {t(lang, "Maslahat: «-dek», «xuddi», «kabi» — o'xshatish belgisi; jonsiz narsa odamdek ish qilsa — jonlantirish.", 'Подсказка: «как», «словно», «будто» — признак сравнения; неживое действует как человек — олицетворение.')}</p>
+    </div>
+  );
+};
+
 export const W_READ: Record<string, (p: { lang: Locale }) => ReactNode> = {
   'read-speed': ReadSpeed, 'read-plot': ReadPlot, 'read-chart': ReadChart, 'read-source': ReadSource, 'read-phases': ReadPhases,
+  'read-infographic': ReadInfographic, 'read-sequence': ReadSequence, 'read-relevance': ReadRelevance, 'read-figure': ReadFigure,
 };
