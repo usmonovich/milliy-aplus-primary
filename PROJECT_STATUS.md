@@ -97,8 +97,7 @@
 - Fixed: generated matching items were de-duplicated by their shared instruction, which blocked any second variant.
 
 ## Tests
-- `npm test`: 51/51 (engine 18, content audit incl. independent re-solve of variant-2 math answers and variant disjointness).
-- Browser (375×812): roadmap, simulator choice and reactions, intensive plan, report screen, no horizontal overflow.
+- Current (v0.8.6): `npm test` 204/204, tsc, build; mobile widths, widget interaction and offline results — see TEST_REPORT.md.
 
 ## Content counts
 - Hand-written items: 281 (exam 218: variants 1–2 × [s1 uz 28, s1 ru 28, s2 23, s3 30]; practice 63) + computed items.

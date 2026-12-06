@@ -39,5 +39,6 @@
 - Syllabus coverage is a mechanical measure (lessons, exam items, checks per item), not a judgement of depth.
 - Mock variants: still 2 per exam language.
 - Browser checks used viewport emulation in the in-app browser; no physical iPhone/Android test was performed.
+- Offline mode (fixed in v0.8.6) was verified in headless Microsoft Edge only; iOS Safari service-worker behaviour is not verified.
 - Progress compatibility is tested in Node with an in-memory IndexedDB; real-browser IndexedDB and the pagehide/visibility
   save handlers are not covered by automated tests.
