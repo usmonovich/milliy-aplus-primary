@@ -129,8 +129,127 @@ function CommaGame() {
   );
 }
 
+/* ---------- 4 (batch 8). -тся или -ться: проверка «убери -ся» ---------- */
+interface TsyaItem { before: string; stem: string; after: string; inf: boolean; base: string }
+/** inf: true — без -ся получается неопределённая форма (пишем -ться); base — форма без -ся для проверки. */
+export const TSYA_ITEMS: TsyaItem[] = [
+  { before: 'Брат хорошо', stem: 'учи', after: 'в школе.', inf: false, base: 'учит' },
+  { before: 'Он хочет', stem: 'учи', after: 'рисовать.', inf: true, base: 'учить' },
+  { before: 'Мне ночью не', stem: 'спи', after: '.', inf: false, base: 'спит' },
+  { before: 'Пора', stem: 'умы', after: 'и завтракать.', inf: true, base: 'умыть' },
+  { before: 'Вода в чайнике', stem: 'нагревае', after: '.', inf: false, base: 'нагревает' },
+  { before: 'Нужно', stem: 'постара', after: 'успеть.', inf: true, base: 'постарать' },
+];
+
+function TsyaTrainer() {
+  const [i, setI] = useState(0);
+  const [pick, setPick] = useState<'' | 'тся' | 'ться'>('');
+  const it = TSYA_ITEMS[i];
+  const right = it.inf ? 'ться' : 'тся';
+  const answered = pick !== '';
+  return (
+    <div>
+      <p className="text-sm text-ink-soft">Предложение {i + 1} из {TSYA_ITEMS.length}</p>
+      <p className="mt-2 text-lg">{it.before} <b>{it.stem}{answered ? pick : '…'}ся</b>{it.after.startsWith('.') ? '' : ' '}{it.after}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className={btn(pick === 'тся')} onClick={() => !answered && setPick('тся')}>-тся</button>
+        <button type="button" className={btn(pick === 'ться')} onClick={() => !answered && setPick('ться')}>-ться</button>
+      </div>
+      {answered && (
+        <div className={`mt-3 rounded-xl p-3 text-base ${pick === right ? 'bg-emerald-soft' : 'bg-danger-soft'}`}>
+          <b>{pick === right ? 'Верно. ' : 'Неверно. '}</b>
+          Уберём -ся: «{it.base}» — {it.inf ? 'неопределённая форма (что делать?), в ней есть ь' : 'форма 3-го лица (что делает?), ь в ней нет'}. Пишем: <b>{it.stem}{right}ся</b>.
+          <div className="mt-2"><button type="button" className={btn(false)} onClick={() => { setPick(''); setI((x) => (x + 1) % TSYA_ITEMS.length); }}>Дальше</button></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- 5 (batch 8). Ударение: выберите ударный слог (нормы по орфоэпическому словнику ФИПИ) ---------- */
+interface StressItem { word: string; stress: number }
+/** stress — номер ударного слога (с 1). Нормы: звонИт, тОрты, свЁкла, красИвее, кУхонный, взялА, нАчал, шАрфы, столЯр, вОвремя. */
+export const STRESS_ITEMS: StressItem[] = [
+  { word: 'звонит', stress: 2 }, { word: 'торты', stress: 1 }, { word: 'свёкла', stress: 1 }, { word: 'красивее', stress: 2 },
+  { word: 'кухонный', stress: 1 }, { word: 'взяла', stress: 2 }, { word: 'начал', stress: 1 }, { word: 'шарфы', stress: 1 },
+  { word: 'столяр', stress: 2 }, { word: 'вовремя', stress: 1 },
+];
+const VOWELS = 'аеёиоуыэюя';
+/** Splits a word into syllable chunks at each vowel (good enough for showing where the vowels are). */
+export const sylChunks = (w: string): string[] => {
+  const out: string[] = []; let cur = '';
+  for (const ch of w) { cur += ch; if (VOWELS.includes(ch)) { out.push(cur); cur = ''; } }
+  if (cur) { if (out.length) out[out.length - 1] += cur; else out.push(cur); }
+  return out;
+};
+
+function StressTrainer() {
+  const [i, setI] = useState(0);
+  const [pick, setPick] = useState(0);
+  const it = STRESS_ITEMS[i];
+  const parts = sylChunks(it.word);
+  const answered = pick !== 0;
+  return (
+    <div>
+      <p className="text-sm text-ink-soft">Слово {i + 1} из {STRESS_ITEMS.length}. Нажмите на ударный слог.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {parts.map((p, k) => (
+          <button key={k} type="button" onClick={() => !answered && setPick(k + 1)}
+            className={`min-h-[2.75rem] min-w-[2.75rem] rounded-lg border px-3 text-lg font-semibold ${answered && k + 1 === it.stress ? 'border-emerald bg-emerald-soft' : answered && k + 1 === pick ? 'border-danger bg-danger-soft' : 'border-line bg-surface-2'}`}>
+            {p}
+          </button>
+        ))}
+      </div>
+      {answered && (
+        <div className={`mt-3 rounded-xl p-3 text-base ${pick === it.stress ? 'bg-emerald-soft' : 'bg-danger-soft'}`}>
+          <b>{pick === it.stress ? 'Верно. ' : 'Неверно. '}</b>Норма: {parts.map((p, k) => (k + 1 === it.stress ? p.toUpperCase() : p)).join('')}. Произнесите слово вслух три раза.
+          <div className="mt-2"><button type="button" className={btn(false)} onClick={() => { setPick(0); setI((x) => (x + 1) % STRESS_ITEMS.length); }}>Следующее слово</button></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- 6 (batch 8). Простое или сложное: нужна ли запятая перед союзом? ---------- */
+interface ComplexItem { text: string; conj: string; bases: string[]; why: string }
+/** bases — грамматические основы; запятая перед союзом нужна, если основ две и больше. */
+export const COMPLEX_ITEMS: ComplexItem[] = [
+  { text: 'Мальчик открыл окно … и посмотрел на улицу.', conj: 'и', bases: ['мальчик открыл, посмотрел'], why: 'Одна основа с однородными сказуемыми — перед одиночным «и» запятой нет.' },
+  { text: 'Мальчик открыл окно … и в комнату ворвался ветер.', conj: 'и', bases: ['мальчик открыл', 'ветер ворвался'], why: 'Две основы — сложное предложение, перед «и» запятая.' },
+  { text: 'Мы остались дома … потому что шёл дождь.', conj: 'потому что', bases: ['мы остались', 'дождь шёл'], why: 'Две основы; запятая один раз — перед «потому что».' },
+  { text: 'Дети собрали листья … и сделали гербарий.', conj: 'и', bases: ['дети собрали, сделали'], why: 'Одна основа, однородные сказуемые — запятой нет.' },
+  { text: 'Я знаю … что завтра экскурсия.', conj: 'что', bases: ['я знаю', 'экскурсия (будет)'], why: 'Две основы — запятая перед «что».' },
+];
+
+function ComplexTrainer() {
+  const [i, setI] = useState(0);
+  const [pick, setPick] = useState<'' | 'yes' | 'no'>('');
+  const it = COMPLEX_ITEMS[i];
+  const need = it.bases.length >= 2;
+  const ok = (pick === 'yes') === need;
+  return (
+    <div>
+      <p className="text-sm text-ink-soft">Предложение {i + 1} из {COMPLEX_ITEMS.length}. Нужна ли запятая на месте «…»?</p>
+      <p className="mt-2 text-lg">{it.text}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className={btn(pick === 'yes')} onClick={() => !pick && setPick('yes')}>Запятая нужна</button>
+        <button type="button" className={btn(pick === 'no')} onClick={() => !pick && setPick('no')}>Запятая не нужна</button>
+      </div>
+      {pick && (
+        <div className={`mt-3 rounded-xl p-3 text-base ${ok ? 'bg-emerald-soft' : 'bg-danger-soft'}`}>
+          <b>{ok ? 'Верно. ' : 'Неверно. '}</b>Основы: {it.bases.join('; ')}. {it.why}
+          <div className="mt-2"><button type="button" className={btn(false)} onClick={() => { setPick(''); setI((x) => (x + 1) % COMPLEX_ITEMS.length); }}>Дальше</button></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export const W_RU: Record<string, (p: { lang: Locale }) => ReactNode> = {
   'ru-conj': ConjTrainer,
   'ru-scheme': SoundScheme,
   'ru-commas': CommaGame,
+  'ru-tsya': TsyaTrainer,
+  'ru-stress': StressTrainer,
+  'ru-complex': ComplexTrainer,
 };
