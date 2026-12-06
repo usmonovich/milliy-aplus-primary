@@ -1,4 +1,24 @@
-# Milliy A+ Primary — Project status (2026-11-27, v0.7)
+# Milliy A+ Primary — Project status (2026-12-06, v0.8)
+
+## New in v0.8
+- 72 lessons (12 per course) → **201 lessons**: Russian 33, Uzbek 33, math 40, reading 31, pedagogy 33, psychology 31.
+  Published as v0.8.0 Russian, v0.8.1 pedagogy, v0.8.2 Uzbek, v0.8.3 psychology, v0.8.4 reading, v0.8.5 math + docs; each
+  course verified alone in a clean worktree (tsc, full test suite, production build) before its push.
+- Batch content: 227 worked examples (each ≥ 2 steps), 72 «try» tasks, 388 assessment questions (every option explained),
+  63 tables, 16 formulas, 23 new interactive widgets (decimal grid, percent bar, proportionality graph, work-rate model,
+  Euler-path graph, jugs; -тся/-ться, stress, complex-sentence commas; Uzbek sorters for -ga, tenses, compound sentences;
+  infographic axis, event sequence, relevance, figures of speech; test blueprint, hinge question, UDL barriers;
+  retrieval sort, cognitive-load check, executive-function sort, I-message builder).
+- Before authoring, every course did an overlap audit (new / deeper / substitute); substitutions are listed in CURRICULUM.md.
+- Syllabus coverage (SYLLABUS_COVERAGE.md, mechanical method): comprehensive 58 / 88, partial 30, missing 0 (was 40 / 44 / 4).
+- Source verification: levels listed / accessed / reviewed (+ exact sections) and a claim registry (212 claims: 150 supported
+  by a reviewed source, 58 cautious, 4 unresolved). See CONTENT_SOURCES.md.
+- Corrections of earlier content found by source checks: Uzbek -ga after g/g' (1995 rules §37.3: bargga, tog'ga) in 6 places
+  incl. a practice answer key; j = two sounds and the s'h apostrophe; Russian «стелить» note per § 44; evidence notes on
+  adaptation timelines, lesson work-capacity phases, Davydov; Uzbek geometry terms (kuboid, cm, full angle).
+- Exam card: format and date now point to the official UZBMB announcement (reports of a move to paper, 5–6 Dec 2026, are
+  from news sites). Specification unchanged since 30.10.2026 (EXAM_SPECIFICATION.md).
+- QA: progress-compatibility regression test with a representative v0.7.5 backup; localization validation; tests 204.
 
 ## New in v0.7
 - 60 lessons, 10 per course, chosen by the official exam topics that had no lessons yet; written by six parallel course

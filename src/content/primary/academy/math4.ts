@@ -113,7 +113,7 @@ export const MATH_ANGLES = lesson({
       [["To'g'ri burchak", 'Прямой угол'], ['$90^\\circ$', '$90^\\circ$'], ['Daftar burchagi', 'Угол тетради']],
       [["O'tmas burchak", 'Тупой угол'], ['$90^\\circ$ dan katta, $180^\\circ$ dan kichik', 'больше $90^\\circ$, меньше $180^\\circ$'], ['Noutbukning keng ochilgan qopqog\'i', 'Широко открытая крышка ноутбука']],
       [['Yoyiq burchak', 'Развёрнутый угол'], ['$180^\\circ$ (tomonlari bitta to\'g\'ri chiziq)', '$180^\\circ$ (стороны — одна прямая)'], ['Soat 6:00 dagi millar', 'Стрелки часов в 6:00']],
-      [["To'la burchak", 'Полный угол'], ['$360^\\circ$ — to\'liq aylanish', '$360^\\circ$ — полный оборот'], ["Soat mili bir soatda bajaradigan to'liq aylanish (minut mili)", 'Полный оборот минутной стрелки за час']],
+      [["To'la (to'liq) burchak — ba'zi qo'llanmalarda shu nom bilan", 'Полный угол'], ['$360^\\circ$ — to\'liq aylanish', '$360^\\circ$ — полный оборот'], ["Soat mili bir soatda bajaradigan to'liq aylanish (minut mili)", 'Полный оборот минутной стрелки за час']],
     ], ["Burchaklar tasnifi (kattaligi bo'yicha)", 'Классификация углов по величине']),
     B.widget('math-angle', ["Slayderni suring: burchak qachon o'tkir, to'g'ri, o'tmas va yoyiq bo'lishini kuzating.", 'Передвигайте ползунок: наблюдайте, когда угол острый, прямой, тупой и развёрнутый.']),
     B.rule(["**Transportir bilan o'lchash:** 1) transportir markazini burchak uchiga qo'ying; 2) nol chizig'ini bir tomon bo'ylab yo'naltiring; 3) shu tomondagi **noldan boshlanadigan** shkala bo'yicha ikkinchi tomon o'tgan sonni o'qing; 4) javobni baholang: o'tkir burchakka $90^\\circ$ dan kichik son chiqishi kerak.", '**Измерение транспортиром:** 1) центр транспортира — в вершину угла; 2) нулевую линию — вдоль одной стороны; 3) читаем по той шкале, которая на этой стороне **начинается с нуля**, число, через которое проходит вторая сторона; 4) проверяем оценкой: у острого угла должно быть меньше $90^\\circ$.']),
@@ -317,6 +317,7 @@ export const MATH_SOLIDS = lesson({
       { s: ['Tekshirish:', 'Проверка:'], tex: '6 - 9 + 5 = 2 \\;\\checkmark' },
     ], ['5 yoq, 9 qirra, 6 uch', '5 граней, 9 рёбер, 6 вершин']),
     B.exception(null, [
+      ["Yangi darsliklarda to'g'ri burchakli parallelepiped **kuboid** deb ham ataladi.", 'В новых узбекских учебниках прямоугольный параллелепипед называют также «kuboid».'],
       ["Silindr, konus va shar ko'pyoq emas: ularning egri sirti bor, Eyler formulasi ularga qo'llanmaydi. Silindr va konus asosining chegarasi — aylana, u to'g'ri qirra (kesma) emas; shuning uchun jadvalda qirralar «—» bilan berilgan. Turli darsliklarda bu chegaralar ba'zan alohida tilga olinadi — o'qituvchi o'z darsligidagi atamaga amal qiladi.", 'Цилиндр, конус и шар — не многогранники: у них кривая поверхность, формула Эйлера к ним не применяется. Граница основания цилиндра и конуса — окружность, а не прямое ребро (отрезок); поэтому в таблице у них «—». В разных учебниках эти линии иногда называют отдельно — учитель следует термину своего учебника.'],
       ["Kub — to'g'ri burchakli parallelepipedning xususiy holi (barcha qirralari teng). Demak, har qanday kub parallelepiped, lekin har qanday parallelepiped kub emas.", 'Куб — частный случай прямоугольного параллелепипеда (все рёбра равны). Любой куб — параллелепипед, но не любой параллелепипед — куб.'],
     ]),
@@ -401,6 +402,7 @@ export const MATH_VOLUME = lesson({
       ["$1\\ \\text{sm}^3 = 1$ ml, demak 1200 ml, ya'ni 1 l 200 ml.", '$1\\ \\text{см}^3 = 1$ мл, значит 1200 мл, то есть 1 л 200 мл.'],
     ], ['1200 ml', '1200 мл'], ["Qulay tartib: $10 \\cdot 20 = 200$, $200 \\cdot 6 = 1200$.", 'Удобный порядок: $10 \\cdot 20 = 200$, $200 \\cdot 6 = 1200$.']),
     B.exception(null, [
+      ["Yangi darsliklarda to'g'ri burchakli parallelepiped **kuboid** deb ham ataladi; uzunlik birligi ko'pincha **cm** (sm) shaklida yoziladi.", 'В новых узбекских учебниках прямоугольный параллелепипед называют также «kuboid»; сантиметр часто обозначают латиницей: cm.'],
       ["Hajm va sirt — turli kattaliklar: kubchalar soni bir xil bo'lsa ham, ularni turlicha tersak, sirt o'zgaradi (12 kubcha: $1 \\times 1 \\times 12$ — sirti 50, $2 \\times 2 \\times 3$ — sirti 32).", 'Объём и поверхность — разные величины: при одном и том же числе кубиков поверхность зависит от укладки (12 кубиков: $1 \\times 1 \\times 12$ — поверхность 50, $2 \\times 2 \\times 3$ — 32).'],
       ["Hajm faqat bir xil birliklarda hisoblanadi: o'lchamlar sm va dm da berilsa, avval bir birlikka keltiring.", 'Объём считают только в одинаковых единицах: если измерения даны в см и дм, сначала приведите к одной единице.'],
     ]),

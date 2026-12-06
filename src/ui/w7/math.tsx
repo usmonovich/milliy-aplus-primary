@@ -133,8 +133,247 @@ function BoxVolume({ lang }: { lang: Locale }) {
   );
 }
 
+/* ---------------- Batch 8 widgets ---------------- */
+
+const dec = (n: number, digits = 2) => n.toFixed(digits).replace('.', ',');
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+
+function Btn({ onClick, children, active = false }: { onClick: () => void; children: ReactNode; active?: boolean }) {
+  return (
+    <button type="button" onClick={onClick}
+      className={`min-h-[44px] rounded-xl border px-3 text-base font-semibold ${active ? 'border-brand bg-brand text-white' : 'border-line bg-surface-2 text-ink'}`}>
+      {children}
+    </button>
+  );
+}
+
+/** 10 × 10 grid: shaded cells as a decimal, a common fraction and a percent. */
+function DecimalGrid({ lang }: { lang: Locale }) {
+  const uz = lang === 'uz';
+  const [n, setN] = useState(35);
+  const tenths = Math.floor(n / 10), hundredths = n % 10;
+  return (
+    <div>
+      <svg viewBox="0 0 220 220" className="mx-auto w-full max-w-[300px]" role="img" aria-label={dec(n / 100)}>
+        {Array.from({ length: 100 }, (_, i) => {
+          const col = Math.floor(i / 10), row = i % 10;
+          return <rect key={i} x={10 + col * 20} y={10 + row * 20} width="20" height="20" strokeWidth="1"
+            className={i < n ? (col < tenths ? 'fill-emerald/60 stroke-line' : 'fill-gold/60 stroke-line') : 'fill-surface-2 stroke-line'} />;
+        })}
+      </svg>
+      <Slider label={uz ? 'Kataklar' : 'Клетки'} v={n} set={setN} min={0} max={100} />
+      <div className="mt-2 grid grid-cols-1 gap-2 text-base sm:grid-cols-3">
+        <div className="rounded-xl bg-emerald-soft p-2"><div className="text-sm text-ink-soft">{uz ? "O'nli kasr" : 'Десятичная дробь'}</div><b>{dec(n / 100)}</b></div>
+        <div className="rounded-xl bg-brand-soft p-2"><div className="text-sm text-ink-soft">{uz ? 'Oddiy kasr' : 'Обыкновенная дробь'}</div><b>{n}/100</b></div>
+        <div className="rounded-xl bg-surface-2 p-2"><div className="text-sm text-ink-soft">{uz ? 'Foiz' : 'Процент'}</div><b>{n} %</b></div>
+      </div>
+      <p className="mt-2 text-sm text-ink-soft">{uz
+        ? `${tenths} ta to'liq ustun — ${tenths} ta o'ndan bir (yashil), yana ${hundredths} ta katak — ${hundredths} ta yuzdan bir (sariq).`
+        : `${tenths} полных столбцов — ${tenths} десятых (зелёные), ещё ${hundredths} клеток — ${hundredths} сотых (жёлтые).`}</p>
+    </div>
+  );
+}
+
+/** Percentage bar: the whole is 100 %, the shaded part is p % of it. */
+function PercentBar({ lang }: { lang: Locale }) {
+  const uz = lang === 'uz';
+  const [whole, setWhole] = useState(240);
+  const [p, setP] = useState(15);
+  const part = (whole * p) / 100;
+  return (
+    <div>
+      <svg viewBox="0 0 300 70" className="w-full" role="img" aria-label={`${p}%`}>
+        <rect x="5" y="10" width="290" height="30" rx="8" className="fill-surface-2 stroke-line" />
+        <rect x="5" y="10" width={(290 * p) / 100} height="30" rx="8" className="fill-emerald/60" />
+        {Array.from({ length: 9 }, (_, i) => <line key={i} x1={5 + 29 * (i + 1)} y1="10" x2={5 + 29 * (i + 1)} y2="40" strokeWidth="1" className="stroke-line" />)}
+        <text x="5" y="60" className="fill-ink text-[12px]">0 %</text>
+        <text x="295" y="60" textAnchor="end" className="fill-ink text-[12px]">100 % = {whole}</text>
+      </svg>
+      <Slider label={uz ? 'Butun' : 'Целое'} v={whole} set={setWhole} min={20} max={1000} step={20} />
+      <Slider label={uz ? 'Foiz' : 'Процент'} v={p} set={setP} min={0} max={100} />
+      <p className="mt-2 rounded-xl bg-brand-soft p-2 text-base font-semibold text-ink">
+        1 % = {whole} : 100 = {dec(whole / 100)}; {p} % = {dec(whole / 100)} · {p} = {Number.isInteger(part) ? part : dec(part)}
+      </p>
+    </div>
+  );
+}
+
+/** Direct / inverse proportionality: table and points for k and x = 1..6. */
+function PropGraph({ lang }: { lang: Locale }) {
+  const uz = lang === 'uz';
+  const [inverse, setInverse] = useState(false);
+  const [k, setK] = useState(6);
+  const xs = [1, 2, 3, 4, 6];
+  const ys = xs.map((x) => (inverse ? (k * 6) / x : k * x));
+  const maxY = Math.max(...ys);
+  const px = (x: number) => 30 + (x / 6) * 260, py = (y: number) => 170 - (y / maxY) * 150;
+  const fmt = (y: number) => (Number.isInteger(y) ? String(y) : dec(y, 1));
+  return (
+    <div>
+      <div className="mb-2 flex flex-wrap gap-2">
+        <Btn active={!inverse} onClick={() => setInverse(false)}>{uz ? "To'g'ri: y = k·x" : 'Прямая: y = k·x'}</Btn>
+        <Btn active={inverse} onClick={() => setInverse(true)}>{uz ? 'Teskari: x·y = const' : 'Обратная: x·y = const'}</Btn>
+      </div>
+      <svg viewBox="0 0 300 190" className="w-full" role="img" aria-label="graph">
+        <line x1="30" y1="170" x2="295" y2="170" strokeWidth="1.5" className="stroke-ink" />
+        <line x1="30" y1="170" x2="30" y2="10" strokeWidth="1.5" className="stroke-ink" />
+        {!inverse && <line x1={px(0)} y1={py(0)} x2={px(6)} y2={py(k * 6)} strokeWidth="1.5" strokeDasharray="4 3" className="stroke-brand" />}
+        {xs.map((x, i) => <circle key={x} cx={px(x)} cy={py(ys[i])} r="5" className="fill-emerald" />)}
+        {xs.map((x) => <text key={`t${x}`} x={px(x)} y="185" textAnchor="middle" className="fill-ink text-[11px]">{x}</text>)}
+      </svg>
+      <Slider label="k" v={k} set={setK} min={1} max={10} />
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full text-center text-base text-ink">
+          <tbody>
+            <tr><th className="p-1">x</th>{xs.map((x) => <td key={x} className="p-1">{x}</td>)}</tr>
+            <tr><th className="p-1">y</th>{ys.map((y, i) => <td key={i} className="p-1">{fmt(y)}</td>)}</tr>
+            <tr><th className="p-1">{inverse ? 'x·y' : 'y : x'}</th>{xs.map((x, i) => <td key={x} className="p-1 font-semibold text-emerald">{fmt(inverse ? x * ys[i] : ys[i] / x)}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-1 text-sm text-ink-soft">{inverse
+        ? (uz ? "Ko'paytma o'zgarmas: x necha marta ortsa, y shuncha marta kamayadi; nuqtalar egri chiziqda." : 'Произведение постоянно: x растёт во сколько-то раз — y во столько же раз убывает; точки на кривой.')
+        : (uz ? "Nisbat o'zgarmas: nuqtalar koordinatalar boshidan o'tuvchi to'g'ri chiziqda." : 'Отношение постоянно: точки лежат на прямой, проходящей через начало координат.')}</p>
+    </div>
+  );
+}
+
+/** Joint work: times t1, t2 alone → shares per hour add up → time together. */
+function WorkRate({ lang }: { lang: Locale }) {
+  const uz = lang === 'uz';
+  const [t1, setT1] = useState(6);
+  const [t2, setT2] = useState(3);
+  const L = (t1 * t2) / gcd(t1, t2); // whole job = L "buckets"
+  const r1 = L / t1, r2 = L / t2;
+  const together = L / (r1 + r2);
+  const g = gcd(L, r1 + r2);
+  const hours = Math.floor(together), minutes = Math.round((together - hours) * 60);
+  return (
+    <div>
+      <Slider label={uz ? '1-si (soat)' : '1-й (ч)'} v={t1} set={setT1} min={1} max={12} />
+      <Slider label={uz ? '2-si (soat)' : '2-й (ч)'} v={t2} set={setT2} min={1} max={12} />
+      <svg viewBox="0 0 300 70" className="mt-2 w-full" role="img" aria-label="rate">
+        <rect x="5" y="10" width="290" height="24" rx="6" className="fill-surface-2 stroke-line" />
+        <rect x="5" y="10" width={(290 * r1) / L} height="24" className="fill-emerald/60" />
+        <rect x={5 + (290 * r1) / L} y="10" width={Math.min((290 * r2) / L, 290 - (290 * r1) / L)} height="24" className="fill-gold/60" />
+        <text x="5" y="55" className="fill-ink text-[12px]">{uz ? '1 soatda bajarilgan qism' : 'Часть работы за 1 час'}: 1/{t1} + 1/{t2}</text>
+      </svg>
+      <p className="mt-2 rounded-xl bg-brand-soft p-2 text-base font-semibold text-ink">
+        1/{t1} + 1/{t2} = {(r1 + r2) / g}/{L / g} → {uz ? 'birga' : 'вместе'}: {L / g}/{(r1 + r2) / g} {uz ? 'soat' : 'ч'} ≈ {hours} {uz ? 'soat' : 'ч'} {minutes} {uz ? 'min' : 'мин'}
+      </p>
+      <p className="mt-1 text-sm text-ink-soft">{uz
+        ? `Ishni ${L} ta «chelak» deb olsak: soatiga ${r1} va ${r2} chelak, birga ${r1 + r2}. Birgalikdagi vaqt har bir alohida vaqtdan kam.`
+        : `Пусть работа — ${L} «вёдер»: в час ${r1} и ${r2}, вместе ${r1 + r2}. Совместное время меньше каждого отдельного.`}</p>
+    </div>
+  );
+}
+
+/** "House" graph: trace it without lifting the pencil; vertex degrees are shown. */
+const HOUSE_V: Record<string, [number, number]> = { A: [50, 190], B: [210, 190], C: [210, 80], D: [50, 80], O: [130, 135], E: [130, 20] };
+const HOUSE_E: [string, string][] = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['A', 'O'], ['O', 'C'], ['B', 'O'], ['O', 'D'], ['D', 'E'], ['E', 'C']];
+function EulerGraph({ lang }: { lang: Locale }) {
+  const uz = lang === 'uz';
+  const [path, setPath] = useState<string[]>([]);
+  const [used, setUsed] = useState<number[]>([]);
+  const [msg, setMsg] = useState('');
+  const deg = (v: string) => HOUSE_E.filter((e) => e.includes(v)).length;
+  const tap = (v: string) => {
+    if (path.length === 0) { setPath([v]); setMsg(''); return; }
+    const cur = path[path.length - 1];
+    const k = HOUSE_E.findIndex((e, i) => !used.includes(i) && ((e[0] === cur && e[1] === v) || (e[1] === cur && e[0] === v)));
+    if (k < 0) { setMsg(uz ? `${cur} dan ${v} ga ishlatilmagan chiziq yo'q.` : `Из ${cur} в ${v} нет неиспользованной линии.`); return; }
+    setUsed([...used, k]); setPath([...path, v]); setMsg('');
+  };
+  const done = used.length === HOUSE_E.length;
+  const cur = path[path.length - 1];
+  const stuck = path.length > 0 && !done && !HOUSE_E.some((e, i) => !used.includes(i) && e.includes(cur));
+  return (
+    <div>
+      <svg viewBox="0 0 260 215" className="w-full max-w-sm" role="img" aria-label={uz ? 'Uycha grafi' : 'Граф «домик»'}>
+        {HOUSE_E.map(([a, b], i) => (
+          <line key={i} x1={HOUSE_V[a][0]} y1={HOUSE_V[a][1]} x2={HOUSE_V[b][0]} y2={HOUSE_V[b][1]} strokeWidth={used.includes(i) ? 5 : 2}
+            className={used.includes(i) ? 'stroke-emerald' : 'stroke-line'} />
+        ))}
+        {Object.entries(HOUSE_V).map(([v, [x, y]]) => (
+          <g key={v} onClick={() => tap(v)} className="cursor-pointer">
+            <circle cx={x} cy={y} r="17" className={v === cur ? 'fill-brand' : deg(v) % 2 ? 'fill-gold-soft stroke-gold' : 'fill-surface-2 stroke-line'} strokeWidth="2" />
+            <text x={x} y={y + 5} textAnchor="middle" className={`text-[14px] font-bold ${v === cur ? 'fill-white' : 'fill-ink'}`}>{v}</text>
+            <text x={x + 20} y={y - 12} className="fill-ink-soft text-[11px]">{deg(v)}</text>
+          </g>
+        ))}
+      </svg>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {Object.keys(HOUSE_V).map((v) => <Btn key={v} onClick={() => tap(v)} active={v === cur}>{v}</Btn>)}
+        <Btn onClick={() => { setPath([]); setUsed([]); setMsg(''); }}>{uz ? 'Qaytadan' : 'Сначала'}</Btn>
+      </div>
+      <p className="mt-2 rounded-xl bg-brand-soft p-2 text-base font-semibold text-ink">
+        {uz ? "Yo'l" : 'Путь'}: {path.join(' → ') || '—'} · {used.length}/{HOUSE_E.length}
+        {done ? (uz ? ' — shakl chizildi!' : ' — фигура нарисована!') : stuck ? (uz ? " — yo'l berk; boshqa uchdan boshlang." : ' — тупик; начните с другой вершины.') : ''}
+      </p>
+      {msg && <p className="mt-1 text-sm text-ink">{msg}</p>}
+      <p className="mt-1 text-sm text-ink-soft">{uz
+        ? "Kichik raqam — uchning darajasi (undan chiqadigan chiziqlar soni). Toq darajali uchlar (sariq) ikkita: A va B. Chizishni shulardan birida boshlang."
+        : 'Маленькое число — степень вершины (сколько линий из неё выходит). Вершин нечётной степени (жёлтые) две: A и B. Начинайте рисовать с одной из них.'}</p>
+    </div>
+  );
+}
+
+/** Two unmarked jugs: fill, empty, pour; the history shows every state. */
+function Jugs({ lang }: { lang: Locale }) {
+  const uz = lang === 'uz';
+  const [a, setA0] = useState(9);
+  const [b, setB0] = useState(4);
+  const [hist, setHist] = useState<[number, number][]>([[0, 0]]);
+  const [x, y] = hist[hist.length - 1];
+  const go = (s: [number, number]) => { if (s[0] !== x || s[1] !== y) setHist([...hist, s]); };
+  const setA = (n: number) => { setA0(n); setHist([[0, 0]]); };
+  const setB = (n: number) => { setB0(n); setHist([[0, 0]]); };
+  const pAB = Math.min(x, b - y), pBA = Math.min(y, a - x);
+  const g = gcd(a, b);
+  const jug = (cap: number, v: number, X: number, name: string) => (
+    <g>
+      <rect x={X} y={20} width="60" height={cap * 12} rx="4" className="fill-surface-2 stroke-line" strokeWidth="2" />
+      <rect x={X} y={20 + (cap - v) * 12} width="60" height={v * 12} className="fill-brand/50" />
+      <text x={X + 30} y={14} textAnchor="middle" className="fill-ink text-[12px] font-bold">{name}: {v}/{cap}</text>
+    </g>
+  );
+  return (
+    <div>
+      <Slider label={uz ? '1-idish (l)' : '1-й сосуд (л)'} v={a} set={setA} min={2} max={10} />
+      <Slider label={uz ? '2-idish (l)' : '2-й сосуд (л)'} v={b} set={setB} min={2} max={10} />
+      <svg viewBox="0 0 220 150" className="mt-2 w-full max-w-xs" role="img" aria-label={uz ? 'Idishlar' : 'Сосуды'}>
+        {jug(a, x, 30, 'A')}{jug(b, y, 130, 'B')}
+      </svg>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <Btn onClick={() => go([a, y])}>{uz ? "A ni to'ldir" : 'Наполнить A'}</Btn>
+        <Btn onClick={() => go([x, b])}>{uz ? "B ni to'ldir" : 'Наполнить B'}</Btn>
+        <Btn onClick={() => go([0, y])}>{uz ? "A ni bo'shat" : 'Вылить A'}</Btn>
+        <Btn onClick={() => go([x, 0])}>{uz ? "B ni bo'shat" : 'Вылить B'}</Btn>
+        <Btn onClick={() => go([x - pAB, y + pAB])}>A → B</Btn>
+        <Btn onClick={() => go([x + pBA, y - pBA])}>B → A</Btn>
+      </div>
+      <div className="mt-2 flex gap-2">
+        <Btn onClick={() => setHist(hist.length > 1 ? hist.slice(0, -1) : hist)}>{uz ? 'Orqaga' : 'Назад'}</Btn>
+        <Btn onClick={() => setHist([[0, 0]])}>{uz ? 'Qaytadan' : 'Сначала'}</Btn>
+      </div>
+      <p className="mt-2 rounded-xl bg-brand-soft p-2 text-base font-semibold text-ink">
+        {uz ? 'Holatlar' : 'Состояния'} ({hist.length - 1} {uz ? 'qadam' : 'шаг.'}): {hist.map(([p, r]) => `(${p}; ${r})`).join(' → ')}
+      </p>
+      <p className="mt-1 text-sm text-ink-soft">{uz
+        ? `EKUB(${a}; ${b}) = ${g}. Bitta idishda faqat ${g} ning karralisi bo'lgan miqdorni (${Math.max(a, b)} l dan oshmagan) olish mumkin.`
+        : `НОД(${a}; ${b}) = ${g}. В одном сосуде можно получить только количество, кратное ${g} (не больше ${Math.max(a, b)} л).`}</p>
+    </div>
+  );
+}
+
 export const W_MATH: Record<string, (p: { lang: Locale }) => ReactNode> = {
   'math-angle': AngleType,
   'math-tree': ChoiceTree,
   'math-box': BoxVolume,
+  'math-decimal-grid': DecimalGrid,
+  'math-percent-bar': PercentBar,
+  'math-prop-graph': PropGraph,
+  'math-work-rate': WorkRate,
+  'math-euler-graph': EulerGraph,
+  'math-jugs': Jugs,
 };

@@ -8,7 +8,33 @@ Every check question explains each wrong option, the rule, the step-by-step solu
 Language courses are written separately for uz and ru (not translated). Math, pedagogy, psychology and reading have
 equal content in both languages.
 
-## Ready now (129 lessons)
+## Ready now (201 lessons: ru 33, uz 33, math 40, read 31, ped 33, psy 31)
+Batch 8 (v0.8.0–0.8.5), 12 lessons per course after an overlap audit:
+Russian — вид глагола; НЕ с глаголами; ь в глаголах (-тся/-ться); орфоэпия; парные и непроизносимые согласные; алфавит,
+разделительные ъ/ь; однокоренные слова и словообразование; числительное; наречие; сложное предложение; обращение,
+междометие, прямая речь; речевые и грамматические ошибки.
+Uzbek — fe'l zamonlari (shaxs-son, bo'lishsizlik bilan); ko'makchi; bog'lovchi; yuklama; so'z yasash; qo'shma gap; undalma va
+kirish so'z; ko'chirma gap; tinish belgilari; orfoepiya; murakkab imlo; bog'lanishli nutq metodikasi.
+Math — decimals; decimal operations; ratio; proportion; percent; direct/inverse proportionality; price–quantity–cost; joint
+work; polygons; composite areas and triangle area; graph method; weighing and pouring.
+Reading — infographics; sequence; summary; word meaning from context; comparing texts; evidence answers; book review;
+PIRLS-style workshop; relevance; narrator; figurative language; comprehension strategies.
+Pedagogy — summative; unexpected situations; STEAM/integration; self-assessment; peer assessment; professional reflection;
+dynamic planning; inclusion; UDL; different needs; backward design; lesson effectiveness analysis.
+Psychology — retrieval practice; cognitive load; self-regulated learning; executive functions; temperament; personality;
+learning anxiety; teacher–student relations; communication and conflict; teacher stress and burnout; ADHD-informed support
+(no diagnosing); giftedness.
+
+Substitutions (topic proposed for v0.8 → what was written instead, reason): ru person/number, unstressed endings, pronoun
+spelling → dividing signs, root consonants, word formation (already fully in ru-conjugation / ru-pronoun); ru speech
+development → speech errors (изложение/сочинение in read-coherent-text); uz shaxs-son and bo'lishsiz merged into fe'l
+zamonlari → undalma/kirish so'z and ko'chirma gap; math area units → polygons (units table in math-area-rect; 2.2.3 had no
+checks); reading outline, critical evaluation → summary, book review (covered by read-coherent-text, read-pirls-evaluate);
+pedagogy criterion assessment, descriptors, feedback, individualized instruction, differentiated assessment →
+unexpected situations (3.4.3), STEAM (3.4.2), reflection (3.1.5), dynamic planning (3.4.1), lesson analysis (3.3.5)
+(already in ped-rubrics, ped-formative, psy-mindset, ped-differentiated); psychology motivation, attention, emotional
+regulation → giftedness, ADHD-informed support, teacher wellbeing (already in psy-motivation, psy-attention, psy-emotions).
+
 Batch 7 (v0.7.0–0.7.5), 10 lessons per course, chosen by uncovered exam topics:
 Russian — lexical meaning; synonyms/antonyms/homonyms; verb (tense, gender); conjugation and exception verbs; personal
 pronouns; unstressed adjective endings; function words; phrase and sentence types; sentence members and homogeneous
@@ -70,7 +96,15 @@ Uzbek — unli va undoshlar; bo'g'in, ko'chirish va urg'u; so'z tarkibi (o'zak v
 3. Still open from earlier notes: Verify j / g' notes in «Unli va undosh tovushlar» against Qosimova et al.
 4. (done in v0.6.2) Pedagogy 6 lessons; psychology 6 lessons. The 36-lesson brief is complete (69 lessons).
 5. (done in v0.7) 60 lessons, 10 per course.
-6. Next batch (proposal): math — decimals, ratio/proportion, graphs method, weighing/pouring, matrix method, TIMSS;
+7. (done in v0.8) 72 lessons; earlier proposals not yet written are kept below.
+8. **Continuation point (v0.9 proposal):** cover the 30 partial syllabus items in SYLLABUS_COVERAGE.md first (add exam items
+   and lessons where "single lesson" or "no exam items"); then still-unwritten planned topics: math — TIMSS-style items,
+   matrix method as its own lesson, non-standard problems, area-unit drills; reading — grade-by-grade reading tasks; Russian —
+   individual orthography rules (о/ё after sibilants, double consonants), text types; Uzbek — frazeologizmlar, so'z birikmasi
+   turlari, nutq uslublari; pedagogy — classroom management techniques, assessment of oral answers, working with parents of
+   children with special needs; psychology — speech development, family factors, intrinsic/extrinsic motivation in depth.
+   Resolve the 4 unresolved claims (CONTENT_SOURCES.md). Mock variants 3+ remain the largest exam-practice gap.
+6. Next batch (proposal, v0.7, kept for reference): math — decimals, ratio/proportion, graphs method, weighing/pouring, matrix method, TIMSS;
    reading — teaching tasks per grade, text types for PIRLS practice; Russian — orthoepy, punctuation in complex sentences,
    connected speech, word formation; Uzbek — undalma, kirish so'z, qo'shma gap, nutq madaniyati, orfoepiya; pedagogy — dynamic
    planning, STEAM, unexpected methodical problems, inclusion; psychology — speech development, ADHD-informed support (no
@@ -124,7 +158,7 @@ conflicts, psychological safety, peer relations.
 ## Quality status
 All lessons and items are `auto_checked` (automated audit + author re-check). None is expert-reviewed yet.
 
-## Audit (automated, `npm test`, 99 tests)
+## Audit (automated, `npm test`, 204 tests)
 - Near-duplicate stems across all hand-written items (also catches bare-arithmetic stems).
 - Semantic duplicates in academy questions: same spec code with the same multiset of numbers (≥ 2), or the same answer
   and the same numbers.

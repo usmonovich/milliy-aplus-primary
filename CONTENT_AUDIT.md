@@ -4,7 +4,7 @@
 Every item carries `status`: `draft` → `auto_checked` → `needs_review` → `teacher_reviewed` → `approved`.
 **All current items are `auto_checked`. No item is `teacher_reviewed` or `approved`.** Automated checks are not an expert review.
 
-## Automated checks (`npm test`, 99 tests, run in CI before every deploy)
+## Automated checks (`npm test`, 204 tests, run in CI before every deploy)
 - Unique ids; only official spec codes; exam slot task types match the specification.
 - Choice items: distinct options, valid answer letter; explanations present; sources resolvable.
 - Shared items translated into both languages without script mixing; Uzbek-only and Russian-only section 1 items kept separate.
@@ -16,6 +16,14 @@ Every item carries `status`: `draft` → `auto_checked` → `needs_review` → `
   handshakes, pigeonhole, balance weights, logic grid by brute force, Euler for the pyramid).
 - Academy (v0.6–0.7): every lesson ≥ 3 worked examples, a «try» task, ≥ 5 checks, why-wrong for every option, method and
   summary; semantic duplicates (same code + same numbers); per-course re-solve of computed and countable answers.
+
+- v0.8: every batch-8 lesson is checked individually (intro, definition, explain, rule, mistake, apply, method, try, summary,
+  ≥ 3 examples with ≥ 2 steps, ≥ 1 table/formula/widget, ≥ 5 checks, ≥ 1 source); source levels consistent (reviewed needs
+  url, date and sections); claim registry (supported claims need a reviewed source; each batch-8 lesson ≥ 2 claims, ≥ 1 supported).
+- Per-course re-solve files (*5.test.ts): BFS over jug states, exhaustive weighing search, Euler-path search, shoelace areas,
+  exact fractions, rubric/percent arithmetic, sociometry, sound/syllable counts, uz/ru answer equivalence.
+- Localization (l10n.test.ts): script per language, Uzbek apostrophe standard, equal options and answer letters, KaTeX parse.
+- Progress compatibility (core/compat.test.ts): v0.7.5 backup loads, resumes an unfinished exam, round-trips export/import.
 
 ## Expert review workflow (in the app)
 Settings → "Expert review mode": under every explanation a reviewer sees the item status and marks "Checked" or "Has an issue".

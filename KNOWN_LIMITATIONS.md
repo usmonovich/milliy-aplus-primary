@@ -26,3 +26,18 @@
 ## Not implemented yet
 - Accounts, sync, payments (out of scope for the free test version). AI features (interfaces only).
 - Playwright/WebKit E2E in CI.
+
+## v0.8 (2026-12-06)
+- No content is expert-reviewed by a qualified teacher. Source checks and automated audits are not an expert review.
+- Unresolved claims (not taught as fact): official per-grade reading-speed norms; stress «щавЕль» not confirmed in a read source
+  (old lesson ru2 still lists it as the norm); no in-force document found with assessment rules for grades 1–4 (lessons give
+  no point splits); size of teacher-burnout effect on pupils. 58 further claims are taught with cautious wording.
+- Several Russian rules (н- after prepositions, no comma before a single «и») rest on the 1956 Rules and standard practice;
+  gramota.ru and Rosenthal could not be read (rate limit / scans).
+- Some sources are Wikipedia articles (marked as such, sections recorded); stronger primary sources are preferred later.
+- Exam format/date: the app defers to UZBMB announcements; reports of a move to paper are from news sites.
+- Syllabus coverage is a mechanical measure (lessons, exam items, checks per item), not a judgement of depth.
+- Mock variants: still 2 per exam language.
+- Browser checks used viewport emulation in the in-app browser; no physical iPhone/Android test was performed.
+- Progress compatibility is tested in Node with an in-memory IndexedDB; real-browser IndexedDB and the pagehide/visibility
+  save handlers are not covered by automated tests.
