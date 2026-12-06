@@ -18,6 +18,9 @@
   adaptation timelines, lesson work-capacity phases, Davydov; Uzbek geometry terms (kuboid, cm, full angle).
 - Exam card: format and date now point to the official UZBMB announcement (reports of a move to paper, 5–6 Dec 2026, are
   from news sites). Specification unchanged since 30.10.2026 (EXAM_SPECIFICATION.md).
+- v0.8.6 offline fix: sw.js precached a CSS-only JS stub chunk that Vite deletes from the output (katex.min-*.js → 404), so
+  `cache.addAll` and the whole service-worker install failed and offline mode did not work. The precache list is now built
+  after Vite's CSS step, and the build fails if any precached file is missing (vite.config.ts).
 - QA: progress-compatibility regression test with a representative v0.7.5 backup; localization validation; tests 204.
 
 ## New in v0.7
