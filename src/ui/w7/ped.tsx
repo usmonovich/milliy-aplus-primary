@@ -149,8 +149,153 @@ function EvacOrder({ lang }: { lang: Locale }) {
   );
 }
 
+/* ---------------- 4. Summative blueprint: items in proportion to hours (largest remainder) ---------------- */
+
+/** Splits n items across results in proportion to hours; leftover items go to the largest fractional parts
+ *  (ties: more hours first, then earlier result). The sum always equals n. */
+export function allocateItems(hours: number[], n: number): number[] {
+  const total = hours.reduce((a, b) => a + b, 0);
+  if (total <= 0 || n <= 0) return hours.map(() => 0);
+  const exact = hours.map((h) => (n * h) / total);
+  const base = exact.map((x) => Math.floor(x + 1e-9));
+  let left = n - base.reduce((a, b) => a + b, 0);
+  const order = exact.map((_, i) => i).sort((a, b) => (exact[b] - base[b]) - (exact[a] - base[a]) || hours[b] - hours[a] || a - b);
+  for (const i of order) { if (left <= 0) break; base[i]++; left--; }
+  return base;
+}
+
+function Stepper({ label, v, set, min, max }: { label: string; v: number; set: (n: number) => void; min: number; max: number }) {
+  return (
+    <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface-2 p-2">
+      <span className="text-base">{label}</span>
+      <div className="flex items-center gap-1">
+        <button onClick={() => set(Math.max(min, v - 1))} className="min-h-[44px] min-w-[44px] rounded-lg border border-line text-base" aria-label={`${label} −`}>−</button>
+        <b className="w-8 text-center">{v}</b>
+        <button onClick={() => set(Math.min(max, v + 1))} className="min-h-[44px] min-w-[44px] rounded-lg border border-line text-base" aria-label={`${label} +`}>+</button>
+      </div>
+    </div>
+  );
+}
+
+const BP_NAMES: T2[] = [['Jadvalli ko\'paytirish', 'Табличное умножение'], ['Bo\'lish', 'Деление'], ['Masalalar', 'Задачи']];
+
+function Blueprint({ lang }: { lang: Locale }) {
+  const [hours, setHours] = useState<number[]>([5, 3, 2]);
+  const [n, setN] = useState(12);
+  const items = allocateItems(hours, n);
+  const total = hours.reduce((a, b) => a + b, 0);
+  return (
+    <div className="space-y-2 text-base text-ink">
+      <p className="text-sm text-ink-soft">{pick(lang, ["Har natijaga ajratilgan soat va ishdagi topshiriqlar soni.", 'Часы на каждый результат и число заданий в работе.'])}</p>
+      {BP_NAMES.map((nm, i) => (
+        <Stepper key={i} label={`${pick(lang, nm)}, ${pick(lang, ['soat', 'ч'])}`} v={hours[i]} min={0} max={12} set={(x) => setHours(hours.map((h, j) => (j === i ? x : h)))} />
+      ))}
+      <Stepper label={pick(lang, ['Jami topshiriqlar', 'Всего заданий'])} v={n} min={1} max={30} set={setN} />
+      <table className="w-full text-sm">
+        <thead><tr className="text-ink-soft"><th className="text-left">{pick(lang, ['Natija', 'Результат'])}</th><th>{pick(lang, ['Ulush', 'Доля'])}</th><th>{pick(lang, ['Topshiriq', 'Заданий'])}</th></tr></thead>
+        <tbody>
+          {BP_NAMES.map((nm, i) => (
+            <tr key={i} className="border-t border-line">
+              <td className="py-1">{pick(lang, nm)}</td>
+              <td className="text-center">{total ? ((n * hours[i]) / total).toFixed(1).replace('.', ',') : '0'}</td>
+              <td className="text-center font-semibold">{items[i]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="rounded-xl bg-brand-soft p-2 text-sm text-brand">{pick(lang, ["Qoldiq topshiriqlar eng katta kasr qismli natijaga beriladi. Muhim tayanch natijaga ko'proq berish — asoslangan istisno.", 'Оставшиеся задания отдаются результату с наибольшей дробной частью. Дать больше важному опорному результату — обоснованное исключение.'])}</p>
+    </div>
+  );
+}
+
+/* ---------------- 5. Hinge question: decision by teacher-chosen thresholds ---------------- */
+
+export type HingeBranch = 'go' | 'group' | 'back';
+/** Percent of correct answers (rounded) and the branch: ≥ hi → go on, ≥ lo → group, otherwise go back. */
+export function hingeDecision(correct: number, total: number, hi: number, lo: number): { pct: number; branch: HingeBranch } {
+  const raw = total > 0 ? (correct / total) * 100 : 0;
+  const branch: HingeBranch = raw >= hi ? 'go' : raw >= lo ? 'group' : 'back';
+  return { pct: Math.round(raw), branch };
+}
+
+function Hinge({ lang }: { lang: Locale }) {
+  const [total, setTotal] = useState(27);
+  const [correct, setCorrect] = useState(17);
+  const [hi, setHi] = useState(80);
+  const [lo, setLo] = useState(50);
+  const c = Math.min(correct, total);
+  const r = hingeDecision(c, total, hi, Math.min(lo, hi));
+  const text: Record<HingeBranch, T2> = {
+    go: ["Davom etish: ko'pchilik tayyor; xato qilganlarga keyingi bosqichda qisqa individual yordam.", 'Продолжать: большинство готово; ошибившимся — короткая индивидуальная помощь на следующем этапе.'],
+    group: ["Guruhlash: tayyorlar — qo'llash topshirig'i, qolganlar — o'qituvchi bilan boshqa model; so'ng parallel savol.", 'Группировать: готовые — задание на применение, остальные — другая модель с учителем; затем параллельный вопрос.'],
+    back: ["Butun sinf bilan qaytish: boshqa model bilan qayta tushuntirish va yana tekshirish.", 'Вернуться со всем классом: объяснить через другую модель и снова проверить.'],
+  };
+  const tone = r.branch === 'go' ? 'bg-emerald-soft' : r.branch === 'group' ? 'bg-gold/10 border border-gold/40' : 'bg-danger-soft';
+  return (
+    <div className="space-y-2 text-base text-ink">
+      <Stepper label={pick(lang, ["O'quvchilar", 'Учеников'])} v={total} min={1} max={40} set={setTotal} />
+      <Stepper label={pick(lang, ["To'g'ri javob", 'Верных ответов'])} v={c} min={0} max={total} set={setCorrect} />
+      <label className="block">
+        <span>{pick(lang, ['Davom etish chegarasi', 'Порог «продолжать»'])}: <b>{hi}%</b></span>
+        <input type="range" min={50} max={100} step={5} value={hi} onChange={(e) => setHi(+e.target.value)} className="h-8 w-full accent-emerald" />
+      </label>
+      <label className="block">
+        <span>{pick(lang, ['Guruhlash chegarasi', 'Порог «группировать»'])}: <b>{Math.min(lo, hi)}%</b></span>
+        <input type="range" min={20} max={80} step={5} value={lo} onChange={(e) => setLo(+e.target.value)} className="h-8 w-full accent-emerald" />
+      </label>
+      <p className={`rounded-xl p-2 ${tone}`}><b>{r.pct}%</b> — {pick(lang, text[r.branch])}</p>
+      <p className="text-sm text-ink-soft">{pick(lang, ["Chegaralar — o'qituvchining oldindan yozgan rejalash qarori, rasmiy me'yor emas.", 'Пороги — заранее записанное решение учителя при планировании, а не официальная норма.'])}</p>
+    </div>
+  );
+}
+
+/* ---------------- 6. UDL: barrier → options by three principles ---------------- */
+
+const UDL_BARRIERS: { b: T2; e: T2; r: T2; a: T2 }[] = [
+  { b: ["Ko'rsatma faqat og'zaki va uzun", 'Инструкция только устная и длинная'],
+    e: ["Maqsadni boshida rasm bilan ko'rsatish; qadamni bajarganda belgi qo'yish", 'Показать цель картинкой в начале; отмечать выполненный шаг'],
+    r: ["Qadamlar doskada raqam va belgilar bilan", 'Шаги на доске с номерами и значками'],
+    a: ["Bajarilgan qadamlar kartochkasi; «avval o'zim — sherik — o'qituvchi»", 'Карточка выполненных шагов; «сам — партнёр — учитель»'] },
+  { b: ["Matn bola uchun o'qishga qiyin", 'Текст трудно прочитать ребёнку'],
+    e: ["Ikki matndan birini tanlash; hayotiy savol bilan boshlash", 'Выбор одного из двух текстов; начать с жизненного вопроса'],
+    r: ["Ovoz chiqarib o'qish, katta shrift, tayanch rasmlar, yangi so'zlar lug'ati", 'Чтение вслух, крупный шрифт, опорные картинки, словарик новых слов'],
+    a: ["Javobni og'zaki, rasm + so'z yoki gap bilan berish (mezon bir xil)", 'Ответ устно, рисунком + словом или предложением (критерий один)'] },
+  { b: ["Faqat yozma javob qabul qilinadi", 'Принимается только письменный ответ'],
+    e: ["Tanlov: qaysi shaklda ko'rsatishni o'zi tanlaydi", 'Выбор: ребёнок сам выбирает форму'],
+    r: ["Namuna javoblar turli shakllarda", 'Образцы ответов в разных формах'],
+    a: ["Og'zaki, sxema, model yoki yozma; tekshirish ro'yxati", 'Устно, схема, модель или письменно; чек-лист'] },
+  { b: ["Bola tez charchaydi va voz kechadi", 'Ребёнок быстро устаёт и сдаётся'],
+    e: ["Qisqa bosqichlar, oraliq muvaffaqiyatni ko'rsatish, harakatli pauza", 'Короткие этапы, видимые промежуточные успехи, двигательная пауза'],
+    r: ["Topshiriqni qismlarga bo'lish, vizual taymer", 'Деление задания на части, визуальный таймер'],
+    a: ["Reja varag'i: 3 qadam va belgilash katakchalari", 'Лист плана: 3 шага и клетки для отметок'] },
+];
+
+function UdlPicker({ lang }: { lang: Locale }) {
+  const [k, setK] = useState(0);
+  const x = UDL_BARRIERS[k];
+  const rows: [T2, T2][] = [[['Jalb qilish', 'Вовлечение'], x.e], [['Taqdim etish', 'Представление'], x.r], [['Harakat va ifoda', 'Действие и выражение'], x.a]];
+  return (
+    <div className="space-y-2 text-base text-ink">
+      <p className="text-sm text-ink-soft">{pick(lang, ["To'siqni tanlang:", 'Выберите барьер:'])}</p>
+      {UDL_BARRIERS.map((u, i) => (
+        <button key={i} onClick={() => setK(i)} aria-pressed={k === i}
+          className={`block min-h-[44px] w-full rounded-xl border p-2 text-left text-base ${k === i ? 'border-brand bg-brand-soft' : 'border-line bg-surface-2'}`}>{pick(lang, u.b)}</button>
+      ))}
+      <ul className="space-y-1">
+        {rows.map(([h, t], i) => (
+          <li key={i} className="rounded-xl border border-line p-2 text-sm"><b>{pick(lang, h)}:</b> {pick(lang, t)}</li>
+        ))}
+      </ul>
+      <p className="text-sm text-ink-soft">{pick(lang, ["Maqsad va mezon hamma uchun bir xil qoladi; yo'llar ko'payadi.", 'Цель и критерий остаются общими; путей становится больше.'])}</p>
+    </div>
+  );
+}
+
 export const W_PED: Record<string, (p: { lang: Locale }) => ReactNode> = {
   'ped-rubric': ({ lang }) => <RubricScorer lang={lang} />,
   'ped-screenday': ({ lang }) => <ScreenDay lang={lang} />,
   'ped-evac': ({ lang }) => <EvacOrder lang={lang} />,
+  'ped-blueprint': ({ lang }) => <Blueprint lang={lang} />,
+  'ped-hinge': ({ lang }) => <Hinge lang={lang} />,
+  'ped-udl': ({ lang }) => <UdlPicker lang={lang} />,
 };
