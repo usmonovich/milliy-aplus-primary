@@ -161,9 +161,129 @@ function FeedbackSort({ lang }: { lang: Locale }) {
   );
 }
 
+/* ---------- Batch 8 widgets ---------- */
+type Kind = { id: string; uz: string; ru: string };
+type SortItem = { uz: string; ru: string; k: string; why: [string, string] };
+
+/** Shared sorter: each item is assigned to one kind; instant feedback with the reason. */
+function Sorter({ lang, kinds, items }: { lang: Locale; kinds: Kind[]; items: SortItem[] }) {
+  const [ans, setAns] = useState<Record<number, string>>({});
+  const right = items.filter((it, i) => ans[i] === it.k).length;
+  return (
+    <div>
+      <ul className="space-y-3">
+        {items.map((it, i) => (
+          <li key={i} className="rounded-xl border border-line bg-surface-2 p-3">
+            <p className="text-base text-ink">{t(lang, it.uz, it.ru)}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {kinds.map((k) => (
+                <button key={k.id} type="button" onClick={() => setAns({ ...ans, [i]: k.id })}
+                  className={`min-h-11 rounded-xl border px-3 text-base ${ans[i] === k.id ? (k.id === it.k ? 'border-emerald bg-emerald/20 text-ink' : 'border-danger bg-danger/10 text-ink') : 'border-line text-ink'}`}>{t(lang, k.uz, k.ru)}</button>
+              ))}
+            </div>
+            {ans[i] && <p className={`mt-2 text-sm ${ans[i] === it.k ? 'text-emerald' : 'text-danger'}`}>{ans[i] === it.k ? '✓ ' : '✗ '}{t(lang, it.why[0], it.why[1])}</p>}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-sm text-ink-soft">{t(lang, `To'g'ri: ${right} / ${items.length}`, `Верно: ${right} / ${items.length}`)}</p>
+    </div>
+  );
+}
+
+/** Retrieval or re-exposure? Sort classroom activities. */
+function RetrievalSort({ lang }: { lang: Locale }) {
+  const kinds: Kind[] = [
+    { id: 'ret', uz: 'Esga tushirish', ru: 'Припоминание' },
+    { id: 're', uz: "Qayta ko'rish", ru: 'Повторный просмотр' },
+  ];
+  const items: SortItem[] = [
+    { uz: "Kitobni yopib, qoidani o'z so'zlari bilan aytib berish", ru: 'Закрыть учебник и пересказать правило своими словами', k: 'ret', why: ["Javob xotiradan chaqirib olinadi.", 'Ответ извлекается из памяти.'] },
+    { uz: "Qoidani yana bir bor o'qib chiqish", ru: 'Ещё раз прочитать правило', k: 're', why: ["Ma'lumot ko'z oldida — eslash yo'q.", 'Информация перед глазами — припоминания нет.'] },
+    { uz: "Kartochka: old tomonda 7 × 8, javobni aytib, keyin orqasiga qarash", ru: 'Карточка: спереди 7 × 8, сказать ответ, затем посмотреть на обороте', k: 'ret', why: ["Avval eslash, keyin tekshiruv — eng yaxshi tartib.", 'Сначала вспомнить, потом проверить — лучший порядок.'] },
+    { uz: "Lug'at so'zlarini namunadan uch marta ko'chirish", ru: 'Трижды переписать словарные слова с образца', k: 're', why: ["Ko'rib yozish — so'z xotiradan tiklanmaydi.", 'Письмо с образца — слово не восстанавливается по памяти.'] },
+    { uz: "Dars boshida kechagi mavzudan 3 savol, javob daftarga", ru: 'В начале урока 3 вопроса по вчерашней теме, ответы в тетрадь', k: 'ret', why: ["Kichik baholanmaydigan test — esga tushirish va oraliq.", 'Безоценочный мини-тест — припоминание и интервал.'] },
+    { uz: "Darslikdagi muhim jumlalarni marker bilan belgilash", ru: 'Выделить маркером важные фразы в учебнике', k: 're', why: ["Chizib belgilash yolg'iz o'zi kam foyda beradi.", 'Выделение само по себе мало помогает.'] },
+  ];
+  return <Sorter lang={lang} kinds={kinds} items={items} />;
+}
+
+/** Cognitive-load checklist: design choices raise or lower extraneous load (qualitative). */
+function LoadCheck({ lang }: { lang: Locale }) {
+  const opts: { uz: string; ru: string; good: boolean; why: [string, string] }[] = [
+    { uz: "Yozuvlar rasm ichida, kerakli joyda", ru: 'Подписи внутри рисунка, в нужном месте', good: true, why: ["Diqqat bo'linmaydi.", 'Нет расщепления внимания.'] },
+    { uz: "Slayddagi uzun matnni so'zma-so'z o'qib berish", ru: 'Дословно зачитывать длинный текст со слайда', good: false, why: ["Ortiqchalik: bir xil ma'lumot ikki marta.", 'Избыточность: одна информация дважды.'] },
+    { uz: "Mavzuga aloqasiz bezak rasmlar va animatsiya", ru: 'Декоративные картинки и анимация не по теме', good: false, why: ["Resurs o'rganishga emas, bezakka ketadi.", 'Ресурс уходит не на учение, а на украшения.'] },
+    { uz: "Yangi tipda avval ishlangan misol, keyin o'xshash masala", ru: 'В новом типе сначала разобранный пример, потом похожая задача', good: true, why: ["Qidiruv yuki kamayadi.", 'Снижается нагрузка поиска.'] },
+    { uz: "Sxemani ko'rsatib, og'zaki tushuntirish", ru: 'Показывать схему и объяснять устно', good: true, why: ["Modallik: ko'rish va eshitish kanallari.", 'Модальность: зрительный и слуховой каналы.'] },
+    { uz: "Bilimli o'quvchiga ham har safar uzun namuna", ru: 'Знающему ученику каждый раз длинный образец', good: false, why: ["Tajriba teskari effekti.", 'Эффект обратной экспертизы.'] },
+  ];
+  const [on, setOn] = useState<boolean[]>(opts.map(() => false));
+  const plus = opts.filter((o, i) => on[i] && !o.good).length;
+  const minus = opts.filter((o, i) => on[i] && o.good).length;
+  const level = Math.max(0, Math.min(4, 2 + plus - minus));
+  const labels: [string, string][] = [["Juda past", 'Очень низкая'], ['Past', 'Низкая'], ["O'rta", 'Средняя'], ['Yuqori', 'Высокая'], ['Juda yuqori', 'Очень высокая']];
+  return (
+    <div>
+      <div className="space-y-2">
+        {opts.map((o, i) => (
+          <label key={i} className="flex min-h-11 items-start gap-3 rounded-xl border border-line bg-surface-2 p-3 text-base text-ink">
+            <input type="checkbox" checked={on[i]} onChange={() => setOn(on.map((v, j) => (j === i ? !v : v)))} className="mt-1 h-5 w-5 accent-brand" />
+            <span>{t(lang, o.uz, o.ru)}{on[i] && <span className={`block text-sm ${o.good ? 'text-emerald' : 'text-danger'}`}>{t(lang, o.why[0], o.why[1])}</span>}</span>
+          </label>
+        ))}
+      </div>
+      <div className="mt-3 rounded-xl border border-line p-3">
+        <p className="text-sm text-ink">{t(lang, 'Begona yuk (sifat baho):', 'Посторонняя нагрузка (качественно):')} <b>{t(lang, labels[level][0], labels[level][1])}</b></p>
+        <svg viewBox="0 0 100 8" className="mt-2 h-3 w-full" role="img" aria-label="load">
+          <rect x="0" y="0" width="100" height="8" rx="4" className="fill-surface-2" />
+          <rect x="0" y="0" width={(level + 1) * 20} height="8" rx="4" className={level >= 3 ? 'fill-danger' : level === 2 ? 'fill-gold' : 'fill-emerald'} />
+        </svg>
+        <p className="mt-2 text-xs text-ink-soft">{t(lang, "Bu o'lchov emas, faqat tanlovlar yo'nalishini ko'rsatadi.", 'Это не измерение, а лишь направление влияния решений.')}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Which executive function does a classroom demand mainly load? */
+function EfSort({ lang }: { lang: Locale }) {
+  const kinds: Kind[] = [
+    { id: 'inh', uz: 'Tormozlash', ru: 'Торможение' },
+    { id: 'wm', uz: 'Ishchi xotira', ru: 'Рабочая память' },
+    { id: 'flex', uz: 'Moslashuvchanlik', ru: 'Гибкость' },
+  ];
+  const items: SortItem[] = [
+    { uz: "Javobni bilsa ham, qo'l ko'tarib navbat kutish", ru: 'Знает ответ, но ждёт очереди с поднятой рукой', k: 'inh', why: ["Birinchi impulsni to'xtatish — tormozlash.", 'Сдержать первый импульс — торможение.'] },
+    { uz: "Uch qismli og'zaki ko'rsatmani eslab, bajarish", ru: 'Запомнить и выполнить устную инструкцию из трёх частей', k: 'wm', why: ["Ma'lumotni ushlab turib ishlash — ishchi xotira.", 'Удерживать информацию и работать с ней — рабочая память.'] },
+    { uz: "Qo'shishdan ayirish misollariga o'tganda belgini almashtirish", ru: 'Перейти от примеров на сложение к вычитанию и сменить знак', k: 'flex', why: ["Qoidani almashtirish — kognitiv moslashuvchanlik.", 'Смена правила — когнитивная гибкость.'] },
+    { uz: "Sinfdagi shovqinga qaramay matnga diqqat qilish", ru: 'Сосредоточиться на тексте, несмотря на шум в классе', k: 'inh', why: ["Xalaqit beruvchi narsani e'tiborsiz qoldirish — interferensiya nazorati.", 'Игнорировать помеху — контроль интерференции.'] },
+    { uz: "Masalani boshqa usul bilan yechib ko'rish", ru: 'Попробовать решить задачу другим способом', k: 'flex', why: ["Nuqtai nazarni o'zgartirish — moslashuvchanlik.", 'Смена точки зрения — гибкость.'] },
+    { uz: "Ko'p xonali sonni ustun bilan qo'shganda «xayolda» birlikni saqlash", ru: 'При сложении столбиком держать «в уме» единицу', k: 'wm', why: ["Oraliq natijani ushlab turish — ishchi xotira.", 'Удерживать промежуточный результат — рабочая память.'] },
+  ];
+  return <Sorter lang={lang} kinds={kinds} items={items} />;
+}
+
+/** You-message or I-message? */
+function IMessageSort({ lang }: { lang: Locale }) {
+  const kinds: Kind[] = [
+    { id: 'i', uz: '«Men» xabari', ru: '«Я»-сообщение' },
+    { id: 'you', uz: '«Sen» xabari (ayblov)', ru: '«Ты»-сообщение (обвинение)' },
+  ];
+  const items: SortItem[] = [
+    { uz: "«Sen doim xalaqit berasan!»", ru: '«Ты вечно мешаешь!»', k: 'you', why: ["Umumlashtirish va ayblov — himoyaga undaydi.", 'Обобщение и обвинение — вызывают защиту.'] },
+    { uz: "«Gapirayotganimda gapni bo'lsang, men fikrimni yo'qotaman. Iltimos, qo'l ko'tar.»", ru: '«Когда ты перебиваешь, я теряю мысль. Пожалуйста, подними руку.»', k: 'i', why: ["Xatti-harakat + ta'sir + iltimos.", 'Поведение + влияние + просьба.'] },
+    { uz: "«Qalamimni so'ramay olganingda xafa bo'ldim. Keyingi safar so'ra.»", ru: '«Мне обидно, когда ты берёшь мой карандаш без спроса. В следующий раз спроси.»', k: 'i', why: ["His-tuyg'u nomlangan, aniq iltimos bor.", 'Названо чувство, есть конкретная просьба.'] },
+    { uz: "«Sen yolg'onchisan, hammasini buzding.»", ru: '«Ты врун, ты всё испортил.»', k: 'you', why: ["Shaxsga yorliq — nizoni kuchaytiradi.", 'Ярлык на личность — обостряет конфликт.'] },
+  ];
+  return <Sorter lang={lang} kinds={kinds} items={items} />;
+}
+
 export const W_PSY: Record<string, (p: { lang: Locale }) => ReactNode> = {
   'psy-bullycheck': BullyCheck,
   'psy-sociomatrix': SocioMatrix,
   'psy-workcurve': WorkCurve,
   'psy-feedback': FeedbackSort,
+  'psy-retrieval-sort': RetrievalSort,
+  'psy-loadcheck': LoadCheck,
+  'psy-ef-sort': EfSort,
+  'psy-imessage': IMessageSort,
 };
