@@ -66,7 +66,7 @@ function Sorter({ labels, items }: { labels: string[]; items: Item[] }) {
               <div className="flex flex-wrap gap-1.5">
                 {labels.map((l, j) => (
                   <button key={l} type="button" onClick={() => setPick({ ...pick, [i]: j })}
-                    className={`rounded-full border px-3 py-1 text-sm ${p === j ? (ok ? 'border-emerald bg-emerald-soft text-emerald' : 'border-danger bg-danger-soft text-danger') : 'border-line text-ink'}`}>{l}</button>
+                    className={`min-h-[44px] rounded-full border px-3 py-1 text-sm ${p === j ? (ok ? 'border-emerald bg-emerald-soft text-emerald' : 'border-danger bg-danger-soft text-danger') : 'border-line text-ink'}`}>{l}</button>
                 ))}
               </div>
               {p !== undefined && <p className={`mt-1 text-xs ${ok ? 'text-emerald' : 'text-danger'}`}>{ok ? "To'g'ri: " : `Javob: ${labels[it.a]}. `}{it.why}</p>}
@@ -75,7 +75,7 @@ function Sorter({ labels, items }: { labels: string[]; items: Item[] }) {
         })}
       </ul>
       <p className="mt-2 text-sm text-ink-soft">Natija: {right} / {items.length}{done < items.length ? ` (yana ${items.length - done} ta)` : ''}</p>
-      {done > 0 && <button type="button" onClick={() => setPick({})} className="mt-1 text-sm text-brand underline">Qaytadan</button>}
+      {done > 0 && <button type="button" onClick={() => setPick({})} className="mt-1 min-h-[44px] text-sm text-brand underline">Qaytadan</button>}
     </div>
   );
 }
@@ -113,9 +113,45 @@ export const MAQSAD_ITEMS: Item[] = [
   { w: 'Bahorda daraxtlar gullaydi', a: 0, why: "Voqelik haqida xabar — darak gap." },
 ];
 
+
+/* ---------- Batch 8 ---------- */
+/** -ga, -gacha, -gan... after the last letter of the stem: k → -ka, q → -qa, otherwise -ga (incl. g and g'). */
+export const GA_ITEMS: Item[] = [
+  { w: 'terak + ga', a: 1, why: "k bilan tugagan: terakka." },
+  { w: 'qishloq + ga', a: 2, why: "q bilan tugagan: qishloqqa." },
+  { w: 'barg + ga', a: 0, why: "g dan keyin ham -ga yoziladi: bargga (talaffuzda [barkka] bo'lsa ham)." },
+  { w: "tog' + ga", a: 0, why: "g' dan keyin ham -ga yoziladi: tog'ga." },
+  { w: 'bek + gacha', a: 1, why: "k bilan tugagan: bekkacha." },
+  { w: 'chiq + gan', a: 2, why: "q bilan tugagan fe'l: chiqqan." },
+  { w: "sig' + guncha", a: 0, why: "g' dan keyin: sig'guncha." },
+  { w: 'maktab + ga', a: 0, why: "Boshqa undosh: maktabga." },
+];
+export const ZAMON_ITEMS: Item[] = [
+  { w: 'kelibdi', a: 0, why: "-(i)b(di): o'tgan zamon (keyin bilingan voqea)." },
+  { w: "o'qimoqda", a: 1, why: "-moqda: hozirgi zamon (ko'proq yozma uslubda)." },
+  { w: 'yozarman', a: 2, why: "-ar: kelasi zamon gumon shakli." },
+  { w: 'borgan', a: 0, why: "-gan: o'tgan zamon (natija)." },
+  { w: "ishlayotir", a: 1, why: "-yotir: hozirgi zamon (kitobiy shakl)." },
+  { w: 'aytadi', a: 2, why: "-a + di: hozirgi-kelasi zamon; «ertaga aytadi»." },
+  { w: 'kuldik', a: 0, why: "-di + k: yaqin o'tgan zamon, 1-shaxs ko'plik." },
+  { w: 'chizyapsan', a: 1, why: "-yap: hozirgi zamon, 2-shaxs birlik." },
+];
+export const QOSHMA_ITEMS: Item[] = [
+  { w: "Qo'ng'iroq chalindi va bolalar sinfga kirishdi.", a: 0, why: "Teng bog'lovchi «va»: bog'langan qo'shma gap." },
+  { w: "Havo sovib ketdi, chunki shamol esdi.", a: 1, why: "«chunki» — ergashtiruvchi bog'lovchi: sabab ergash gapli." },
+  { w: "Quyosh chiqdi, qor eriy boshladi.", a: 2, why: "Bog'lovchi yo'q, qismlar ohang bilan bog'langan." },
+  { w: "Agar ertaga yomg'ir yog'sa, sayohat qoldiriladi.", a: 1, why: "«agar ... -sa» — shart ergash gap." },
+  { w: "Men chaqirdim, lekin u eshitmadi.", a: 0, why: "Zidlov bog'lovchisi «lekin»: bog'langan." },
+  { w: "Kim mehnat qilsa, u rohat ko'radi.", a: 1, why: "Nisbiy so'zlar kim ... u: ergashgan qo'shma gap." },
+  { w: "Bahor keldi — gullar ochildi.", a: 2, why: "Bog'lovchisiz; tire natijani ko'rsatadi." },
+];
+
 export const W_UZ: Record<string, (p: { lang: Locale }) => ReactNode> = {
   'uz-tovush-sxema': SoundScheme,
   'uz-imlo-saralash': () => <Sorter labels={["Qo'shib", 'Chiziqcha', 'Ajratib']} items={IMLO_ITEMS} />,
   'uz-aloqa-saralash': () => <Sorter labels={['Moslashuv', 'Boshqaruv', 'Bitishuv']} items={ALOQA_ITEMS} />,
   'uz-gap-maqsad': () => <Sorter labels={['Darak', "So'roq", 'Buyruq']} items={MAQSAD_ITEMS} />,
+  'uz-ga-qoshimcha': () => <Sorter labels={['-ga', '-ka', '-qa']} items={GA_ITEMS} />,
+  'uz-zamon-saralash': () => <Sorter labels={["O'tgan", 'Hozirgi', 'Kelasi']} items={ZAMON_ITEMS} />,
+  'uz-qoshma-turi': () => <Sorter labels={["Bog'langan", 'Ergashgan', "Bog'lovchisiz"]} items={QOSHMA_ITEMS} />,
 };

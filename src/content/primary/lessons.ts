@@ -21,7 +21,7 @@ export const LESSONS: Lesson[] = [
       "Tovush almashishi: o'rtoq → o'rtog'im (q → g'), ko'ylak → ko'ylagi (k → g).",
       "Tovush tushishi: o'g'il → o'g'li, shahar → shahri, burun → burni.",
       "Tutuq belgisi: ma'no farqlaydi (sher – she'r), s va h ni ajratadi (Is'hoq).",
-      "-ga qo'shimchasi: k/g → -ka (terakka), q/g' → -qa (qishloqqa), boshqalar → -ga.",
+      "-ga qo'shimchasi: k → -ka (terakka), q → -qa (qishloqqa), boshqalar, jumladan g va g' → -ga (bargga, tog'ga).",
       "Juft so'zlar chiziqcha bilan: ota-ona, katta-kichik; qo'shma so'zlar qo'shib: toshbaqa, kungaboqar.",
     ]),
     b('visual', "Tovush modeli: har bir tovushga bitta fishka. «Shamol» → 6 harf, 5 fishka.", undefined, 'soundmodel'),

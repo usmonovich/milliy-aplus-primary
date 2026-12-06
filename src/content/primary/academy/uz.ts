@@ -42,6 +42,7 @@ export const UZ_SOUNDS = lesson({
     B.exception(null, [
       "Bo'g'in ko'chirishda harf birikmalari ajratilmaydi: ma-shina, to-ngi (mas-hina emas).",
       "o' va g' harflaridagi belgi ham, so'z ichidagi tutuq belgisi ham alohida tovush sifatida sanalmaydi.",
+      "s va h alohida tovush bo'lsa, orasiga tutuq belgisi qo'yiladi: Is'hoq, as'hob — bu yerda ikki tovush.",
     ]),
     B.mistake(null, [
       "Harflar sonini tovushlar soni deb hisoblash («shamol» — 6 tovush).",
@@ -141,11 +142,11 @@ export const UZ_OT = lesson({
     B.example("«Terak», «qishloq», «tog'» so'zlariga jo'nalish kelishigi qo'shimchasini qo'shing.", [
       "terak — k bilan tugaydi → -ka: terakka.",
       "qishloq — q bilan tugaydi → -qa: qishloqqa.",
-      "tog' — g' bilan tugaydi → -qa: tog'qa.",
-    ], "terakka, qishloqqa, tog'qa"),
+      "tog' — g' bilan tugaydi, k ham, q ham emas → -ga: tog'ga (imlo qoidalari, 37-band).",
+    ], "terakka, qishloqqa, tog'ga"),
     B.exception(null, [
       "O'zbek tilida otlarda **rod (jins) kategoriyasi yo'q** — rus tilidan farqli ravishda.",
-      "-ga qo'shimchasi k, g bilan tugagan so'zlarga **-ka** (terakka, bargka), q, g' bilan tugagan so'zlarga **-qa** (qishloqqa, bog'qa) shaklida qo'shiladi.",
+      "-ga qo'shimchasi faqat k bilan tugagan so'zlarga **-ka** (terakka), faqat q bilan tugagan so'zlarga **-qa** (qishloqqa) shaklida yoziladi; g va g' dan keyin yozuvda **-ga** saqlanadi (bargga, tog'ga), garchi talaffuzda boshqacha eshitilishi mumkin.",
       "-lar faqat ko'plikni emas, hurmatni ham bildirishi mumkin: dadamlar keldilar.",
       "Tushum kelishigi belgisiz ham bo'lishi mumkin: kitob o'qidim (umuman) — kitobni o'qidim (aniq kitob).",
     ]),
@@ -175,9 +176,9 @@ export const UZ_OT = lesson({
     ]),
   ],
   check: [
-    cq('a-uz-ot-c1', '1.1.6', { ...OM, rule: "k, g → -ka; q, g' → -qa.", steps: ["So'z oxiri: «q».", "q bilan tugagan so'zga -qa qo'shiladi: qishloqqa."] },
+    cq('a-uz-ot-c1', '1.1.6', { ...OM, rule: "k → -ka; q → -qa; qolganlari (g, g' ham) → -ga.", steps: ["So'z oxiri: «q».", "q bilan tugagan so'zga -qa qo'shiladi: qishloqqa."] },
       "Qaysi so'z to'g'ri yozilgan?",
-      [['qishloqqa'], ['qishloqga', "q bilan tugagan so'zga -ga emas, -qa qo'shiladi."], ['qishloqka', "-ka k, g bilan tugagan so'zlarga qo'shiladi."], ['qishloga', "O'zakdagi «q» tushib qolgan."]],
+      [['qishloqqa'], ['qishloqga', "q bilan tugagan so'zga -ga emas, -qa qo'shiladi."], ['qishloqka', "-ka faqat k bilan tugagan so'zlarga yoziladi."], ['qishloga', "O'zakdagi «q» tushib qolgan."]],
       'A', "Imlo qoidasi: qishloq + -qa = qishloqqa."),
     cq('a-uz-ot-c2', '1.2.3', { ...OM, rule: "Kelishik so'roq orqali aniqlanadi.", steps: ["keldi (qayerdan?) maktabdan", "-dan — chiqish kelishigi."] },
       "«Aziz maktabdan kech keldi» gapidagi «maktabdan» so'zi qaysi kelishikda?",

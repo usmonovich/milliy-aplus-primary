@@ -22,6 +22,7 @@ export const UZ_VOWELS = lesson({
       "**Jarangsiz** — faqat shovqindan: p, f, t, s, k, sh, ch, x, h, q.",
       "Ba'zi juftlar: b — p, v — f, d — t, z — s, g — k.",
       "**Sonor** undoshlar (m, n, ng, l, r, y) jarangsiz juftga ega emas.",
+      "**j** harfi ikki tovushni ifodalaydi: o'z so'zlarda qorishiq [dʒ] (jon, jahon), o'zlashma so'zlarda sirg'aluvchi [ʒ] (jurnal, garaj). Juftlari: j [dʒ] — ch, j [ʒ] — sh. **g'** — bitta tovush, jufti x.",
     ]),
     B.rule("So'z oxirida jarangli undosh jarangsizlanib aytilishi mumkin (kitob [kitop], ozod [ozot]), lekin imloda asl tovush yoziladi: **kitob, ozod, barg**. To'g'ri yozuvni qo'shimcha qo'shib tekshiring: kitob**i**, ozod**i**."),
     B.example("«Kitop» yoki «kitob»?", [

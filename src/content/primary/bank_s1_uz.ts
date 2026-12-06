@@ -57,14 +57,14 @@ export const BANK_S1_UZ: Question[] = [
     "Sheva — xato emas, balki adabiy til bilan farq qiluvchi nutq shakli. Ikkalasini qiyoslash va adabiy shaklni muloqot vaziyatida qo'llash ongli o'zlashtirishni ta'minlaydi; tanbeh va taqiq motivatsiyani pasaytiradi, yozuv talaffuzni tuzatmaydi."),
 
   mc('s1uz-v1-116', '1.1.6', { ...U, src: ['imlo'] },
-    "2-sinf o'quvchilari «bog'ga», «qishloqga», «teragga» deb yozmoqda. Qo'shimchalar imlosini o'rgatish uchun qaysi mashq eng mos?",
+    "2-sinf o'quvchilari «qishloqga», «terakga», «tog'qa» deb yozmoqda. Qo'shimchalar imlosini o'rgatish uchun qaysi mashq eng mos?",
     [
-      "So'z oxiridagi tovushga qarab so'zlarni uch guruhga ajratish (k/g → -ka, q/g' → -qa, boshqalar → -ga) va har guruhdan namuna tuzish.",
+      "So'z oxiridagi tovushga qarab so'zlarni uch guruhga ajratish (k → -ka, q → -qa, boshqalar, jumladan g va g' → -ga) va har guruhdan namuna tuzish.",
       "Barcha so'zlarga -ga qo'shimchasini qo'shishni mashq qilish.",
       "So'zlarni alifbo tartibida yozish.",
       "Qo'shimchalarni yoddan aytish.",
     ], 'A',
-    "Imlo qoidasiga ko'ra -ga qo'shimchasi k, g bilan tugagan so'zlarga -ka (terakka, bargka), q, g' bilan tugagan so'zlarga -qa (qishloqqa, bog'qa) shaklida yoziladi. Guruhlash qonuniyatni ko'rsatadi; B xatoni mustahkamlaydi."),
+    "Imlo qoidasiga ko'ra -ga qo'shimchasi faqat k bilan tugagan so'zlarga -ka (terakka), faqat q bilan tugagan so'zlarga -qa (qishloqqa) shaklida yoziladi; g va g' dan keyin -ga saqlanadi (bargga, tog'ga). Guruhlash qonuniyatni ko'rsatadi; B xatoni mustahkamlaydi."),
 
   mc('s1uz-v1-117', '1.1.7', { ...U, d: 2, src: ['imlo'] },
     "Juft so'zlarning imlosini o'rgatish uchun qaysi topshiriq to'g'ri tuzilgan?",

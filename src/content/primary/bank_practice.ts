@@ -11,8 +11,8 @@ export const BANK_PRACTICE: Question[] = [
   /* ---------- Section 1 · Uzbek ---------- */
   mc('p1uz-11a', '1.1.1', { ...PU, d: 1 }, "«Choynak» so'zida nechta tovush bor?", ['7', '6', '5', '8'], 'B',
     "Harflar: c-h-o-y-n-a-k (7), tovushlar: [ch-o-y-n-a-k] — 6, chunki «ch» bitta tovush."),
-  mc('p1uz-11b', '1.1.6', { ...PU, d: 2 }, "Qaysi qatorda qo'shimcha to'g'ri yozilgan?", ["qishloqga, bargga", "qishloqqa, bargka", "qishloqka, bargqa", "qishloqqa, bargga"], 'B',
-    "q/g' bilan tugagan so'zga -qa (qishloqqa), k/g bilan tugagan so'zga -ka (bargka) qo'shiladi."),
+  mc('p1uz-11b', '1.1.6', { ...PU, d: 2 }, "Qaysi qatorda qo'shimcha to'g'ri yozilgan?", ["qishloqga, bargga", "qishloqqa, bargka", "qishloqka, bargqa", "qishloqqa, bargga"], 'D',
+    "q bilan tugagan so'zga -qa (qishloqqa); g bilan tugagan so'zga -ga saqlanadi (bargga). -ka faqat k dan keyin yoziladi."),
   mc('p1uz-12a', '1.2.2', { ...PU, d: 2 }, "Qaysi so'zda so'z yasovchi qo'shimcha bor?", ['kitoblar', 'kitobni', 'kitobchi', 'kitobim'], 'C',
     "-chi yangi so'z (kasb/mashg'ulot egasi) yasaydi; -lar, -ni, -im shakl yasovchi qo'shimchalar."),
   mc('p1uz-12b', '1.2.6', { ...PU, d: 2 }, "Qaysi gapda undalma bor?", ["Bolalar bog'da o'ynadi.", "Bolalar, bog'ga chiqing!", "Bog'da bolalar ko'p.", "Bolalarning o'yini qiziq."], 'B',
