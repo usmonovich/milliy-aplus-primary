@@ -24,9 +24,9 @@ Claims = registered lesson claims (✓ supported by a reviewed source, ? cautiou
 |---|---|---|---|---|---|---|
 | 1.1.1 | Различие звука и буквы, формирование фонетического восприятия | uz-tovush-harf, ru-sounds-letters, ru-dividing-signs | comprehensive | 6 / 9 | 1 reviewed, 1 opened; claims 3✓ 1? | 1 cautious/unresolved claims |
 | 1.1.2 | Гласные и согласные, фонетические явления, диагностика ошибок произношения | uz-unli-undosh, uz-orfoepiya, ru-vowels-consonants, ru-sounds-letters, ru-unstressed, ru-root-consonants | comprehensive | 6 / 13 | 4 reviewed, 1 opened; claims 6✓ 1? | 1 cautious/unresolved claims |
-| 1.1.3 | Задания на деление на слоги, перенос и ударение | uz-bogin-urgu, ru-orthoepy, ru-unstressed | comprehensive | 6 / 9 | 1 reviewed, 1 opened; claims 2✓ 2? | 2 cautious/unresolved claims |
+| 1.1.3 | Задания на деление на слоги, перенос и ударение | uz-bogin-urgu, ru-orthoepy, ru-unstressed | comprehensive | 6 / 9 | 2 reviewed, 1 opened; claims 3✓ 1? | 1 cautious/unresolved claims |
 | 1.1.4 | Средства обучения алфавиту и разделительным знакам | uz-tovush-harf, uz-imlo-murakkab, ru-dividing-signs | comprehensive | 6 / 10 | 2 reviewed, 1 opened; claims 6✓ 1? | 1 cautious/unresolved claims |
-| 1.1.5 | Устранение орфоэпических ошибок (интерференция, разговорная речь) | uz-orfoepiya, ru-orthoepy | comprehensive | 6 / 12 | 4 reviewed, 1 opened; claims 4✓ 3? | 3 cautious/unresolved claims |
+| 1.1.5 | Устранение орфоэпических ошибок (интерференция, разговорная речь) | uz-orfoepiya, ru-orthoepy | comprehensive | 6 / 12 | 5 reviewed, 1 opened; claims 5✓ 2? | 2 cautious/unresolved claims |
 | 1.1.6 | Правописание заглавных букв и морфем, работа над ошибками | uz-ot, uz-egalik, uz-sifat, uz-son, uz-kelishik, uz-fel, uz-fel-zamon, uz-imlo-murakkab, ru-unstressed, ru-root-consonants, ru-gender, ru-declension, ru-adjective, ru-adj-endings, ru-soft-sign-verbs | comprehensive | 6 / 41 | 5 reviewed, 1 opened; claims 10✓ 1? | 1 cautious/unresolved claims |
 | 1.1.7 | Слитное, раздельное и дефисное написание | uz-komakchi, uz-yuklama, uz-qoshib-ajratib, ru-function-words, ru-ne-verbs | comprehensive | 6 / 18 | 3 reviewed, 4 opened; claims 5✓ 3? | 3 cautious/unresolved claims |
 | 1.2.1 | Словарный запас, лексические значения, работа со словарём | uz-lex-mano, uz-lex-sinonim, ru-lex-meaning, ru-lex-relations | comprehensive | 6 / 18 | 0 reviewed, 2 opened; claims 0✓ 0? | — |
@@ -84,7 +84,7 @@ Claims = registered lesson claims (✓ supported by a reviewed source, ? cautiou
 | 3.1.2 | Управление временем и этапы урока | ped-principles, ped-lesson-types | comprehensive | 3 / 7 | 0 reviewed, 1 opened; claims 0✓ 0? | — |
 | 3.1.3 | Мотивация, мышление роста, обратная связь | psy-motivation, psy-mindset | comprehensive | 3 / 10 | 0 reviewed, 2 opened; claims 0✓ 0? | — |
 | 3.1.4 | Инклюзивная среда и ассистивные технологии | ped-visual, ped-differentiated, ped-inclusion, ped-udl, ped-needs, psy-safety, psy-sld, psy-adhd-support | comprehensive | 3 / 25 | 5 reviewed, 5 opened; claims 8✓ 2? | 2 cautious/unresolved claims |
-| 3.1.5 | Саморефлексия и профессиональное развитие | ped-basics, ped-reflection, psy-teacher-wellbeing | comprehensive | 3 / 16 | 5 reviewed, 1 opened; claims 4✓ 2? | 2 cautious/unresolved claims |
+| 3.1.5 | Саморефлексия и профессиональное развитие | ped-basics, ped-reflection, psy-teacher-wellbeing | comprehensive | 3 / 16 | 5 reviewed, 2 opened; claims 4✓ 2? | 2 cautious/unresolved claims |
 | 3.2.1 | Младший школьный возраст, кризис 7 лет | psy-age, psy-personality | comprehensive | 3 / 9 | 2 reviewed, 1 opened; claims 1✓ 2? | 2 cautious/unresolved claims |
 | 3.2.2 | Познавательные процессы, переход от игры к учению | psy-attention, psy-memory, psy-thinking, psy-perception, psy-imagination, psy-ef, psy-retrieval, psy-cogload, psy-srl, psy-play-learning | comprehensive | 3 / 51 | 6 reviewed, 2 opened; claims 13✓ 3? | 3 cautious/unresolved claims |
 | 3.2.3 | Проблемы адаптации | psy-age, psy-adaptation | comprehensive | 3 / 7 | 0 reviewed, 1 opened; claims 0✓ 1? | 1 cautious/unresolved claims |
@@ -106,7 +106,7 @@ Claims = registered lesson claims (✓ supported by a reviewed source, ? cautiou
 | 3.5.2 | Сотрудничество семьи, школы и махалли | ped-family | partial | 3 / 6 | 0 reviewed, 3 opened; claims 0✓ 0? | single lesson |
 | 3.5.3 | Духовно-нравственное воспитание | ped-moral | partial | 3 / 6 | 0 reviewed, 2 opened; claims 0✓ 0? | single lesson |
 | 3.5.4 | Внеклассная работа и кружки | ped-extracurricular | partial | 3 / 6 | 0 reviewed, 2 opened; claims 0✓ 0? | single lesson |
-| 3.6.1 | Формативное и суммативное оценивание | ped-formative, ped-summative | comprehensive | 3 / 8 | 2 reviewed, 1 opened; claims 2✓ 2? | 2 cautious/unresolved claims |
+| 3.6.1 | Формативное и суммативное оценивание | ped-formative, ped-summative | comprehensive | 3 / 8 | 3 reviewed, 1 opened; claims 3✓ 2? | 2 cautious/unresolved claims |
 | 3.6.2 | Критериальное оценивание и рубрики | ped-rubrics | partial | 3 / 5 | 0 reviewed, 3 opened; claims 0✓ 0? | single lesson |
 | 3.6.3 | Педагогическая диагностика и коррекция | ped-diagnostics | partial | 3 / 6 | 0 reviewed, 2 opened; claims 0✓ 0? | single lesson |
-| 3.6.4 | Прозрачность и объективность оценивания | ped-formative, ped-rubrics, ped-summative, ped-peer-assess | comprehensive | 3 / 7 | 3 reviewed, 3 opened; claims 4✓ 2? | 2 cautious/unresolved claims |
+| 3.6.4 | Прозрачность и объективность оценивания | ped-formative, ped-rubrics, ped-summative, ped-peer-assess | comprehensive | 3 / 7 | 4 reviewed, 3 opened; claims 5✓ 2? | 2 cautious/unresolved claims |

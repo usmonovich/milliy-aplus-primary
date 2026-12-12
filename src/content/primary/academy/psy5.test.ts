@@ -65,7 +65,7 @@ describe('psychology batch 8 lessons', () => {
     for (const s of PSY5_SOURCES) {
       expect(s.accessed).toBe(true);
       expect(s.url).toMatch(/^https:\/\//);
-      expect(s.checkedAt).toBe('2026-12-01');
+      expect(['2026-12-01', '2026-12-12']).toContain(s.checkedAt);
       expect(['accessed', 'reviewed']).toContain(s.level);
       if (s.level === 'reviewed') expect((s.sections ?? '').length).toBeGreaterThan(20);
     }

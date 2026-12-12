@@ -6,6 +6,10 @@ import type { Claim, Source } from '../../../core/types';
 const C = '2026-12-01';
 
 export const PED5_SOURCES: Source[] = [
+  { id: 'ped5-vm140-nizom', kind: 'law', accessed: true, checkedAt: '2026-12-12', level: 'reviewed', year: '2017',
+    title: "Vazirlar Mahkamasining 15.03.2017 yildagi 140-son qarori: Umumiy o'rta ta'lim to'g'risidagi nizom (amaldagi tahriri, oxirgi o'zgartirish 25.08.2026; lex.uz HTML matni)",
+    url: 'https://lex.uz/docs/-3137130',
+    sections: "1–75-bandlar matni: 11 va 15-band (boshlang'ich ta'lim — I–IV sinflar); 25–26-band (o'quv yili, 1-sinf ta'tili); 33-band (joriy, oraliq, bosqichli, yakuniy nazorat; tartibini vazirlik belgilaydi); 33¹-band (VM 130-son, 28.02.2025: mezonlarga asoslangan formativ va summativ baholash, tartibi MMTV tomonidan); 34-band (bosqichli nazoratdan so'ng keyingi sinfga o'tkazish — V–XI sinflar); 49-band (sinfdan sinfga o'tkazish tartibi vazirlik tomonidan). 76–85-bandlar o'qilmagan" },
   { id: 'ped5-mmtv-nizom', kind: 'law', accessed: true, checkedAt: C, level: 'reviewed', year: '2025',
     title: "MMTV vazirining 2025-yil 4-fevraldagi 1-mh-son buyrug'i (ro'yxat raqami 2117-2, 05.02.2025): baholash nizomiga o'zgartirish va qo'shimchalar — 5–11-sinf o'quvchilarini baholash tartibi (lex.uz HTML matni)",
     url: 'https://lex.uz/uz/docs/7362905',
@@ -47,8 +51,9 @@ export const PED5_CLAIMS: Claim[] = [
   // ped-summative
   cl('p5-sm-1', 'ped-summative', "Amended assessment regulation (order 1-mh, 04.02.2025) covers grades 5–11; it distinguishes unit (bob) summative assessment, 1 to 3 times depending on weekly hours, and quarter summative assessment at the end of each quarter.", 'supported', ['ped5-mmtv-nizom']),
   cl('p5-sm-2', 'ped-summative', 'Formative criteria are set by the teacher; control materials, specifications and criteria for summative assessment are provided by the ministry.', 'supported', ['ped5-mmtv-nizom']),
-  cl('p5-sm-3', 'ped-summative', 'An in-force official document setting assessment rules specifically for primary grades 1–4 was not found; the lesson tells teachers to follow the current instructions of their school and not to transfer grade 5–11 rules.', 'unresolved', ['ped5-mmtv-nizom'],
-    'lex.uz search (Dec 2026) found only the grade 5–11 regulation; no primary-grade grading rule, point split or mandatory form is taught. To be resolved when the primary-grade document is located.'),
+  cl('p5-sm-3', 'ped-summative', 'A separate in-force document with assessment rules specifically for grades 1–4 was not found; the lesson tells teachers to follow their school\'s current instructions and not to transfer grade 5–11 rules.', 'cautious', ['ped5-vm140-nizom', 'ped5-mmtv-nizom'],
+    'Resolved as far as sources allow (2026-12-12): the general regulation VM 140 (bands 1–75 read) sets the common frame for all grades — criteria-based formative and summative assessment, procedure by the ministry; order 1-mh details it for grades 5–11 only; band 34 (promotion after stage controls) names V–XI only. No grade 1–4 point split, scale or mandatory form is taught.'),
+  cl('p5-sm-5', 'ped-summative', 'Regulation VM 140 (band 33¹, added 28.02.2025) introduces criteria-based formative and summative assessment in general secondary schools, whose primary stage is grades I–IV (band 11); the procedure is set by the Ministry of Preschool and School Education.', 'supported', ['ped5-vm140-nizom']),
   cl('p5-sm-4', 'ped-summative', 'Allocating items in proportion to teaching hours and the item difficulty index p = correct / total are taught as general test-design tools, not as Uzbek norms.', 'cautious', ['ped5-ubd'],
     'General assessment-design practice (alignment of evidence with results); proportional allocation is presented as one reasonable option with stated exceptions.'),
   // ped-unexpected

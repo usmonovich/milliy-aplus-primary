@@ -6,6 +6,11 @@ import type { Claim, Source } from '../../../core/types';
 const C = '2026-12-01';
 
 export const READ5_SOURCES: Source[] = [
+  { id: 'r5-gazeta-rtm-2022', kind: 'official', accessed: true, checkedAt: '2026-12-12', level: 'reviewed', year: '2022',
+    author: "Gazeta.uz (Respublika ta'lim markazi axborot xizmati rahbari M. Nurullayeva brifingi asosida)",
+    title: "«Sentabrdan 1−2-sinflarga “Ona tili va o'qish savodxonligi” fanidan uyga vazifa berilmaydi» — yangilik maqolasi, 10.02.2022 (rasmiy bayonotning ikkilamchi bayoni; o'quv dasturi matnining o'zi o'qilmagan)",
+    url: 'https://www.gazeta.uz/oz/2022/02/10/literacy/',
+    sections: "Maqolaning to'liq matni: o'qish tezligi bo'yicha sinflar kesimida so'z soni talabi qo'yilmasligi va tushunish birlamchi ko'rsatkich ekanligi; 1–2-sinflarda uy vazifasi va uni baholash bekor qilinishi; kundalik baholar choraklik bahoga ta'sir qilmasligi" },
   { id: 'pirls26-ch1-rev', kind: 'international', accessed: true, checkedAt: C, level: 'reviewed', year: '2024',
     author: 'von Davier M., Kennedy A. (eds.); IEA, TIMSS & PIRLS International Study Center, Boston College',
     title: 'PIRLS 2026 Assessment Frameworks, Chapter 1: PIRLS 2026 Reading Assessment Framework (full-text reading of the sections listed)',
@@ -91,6 +96,6 @@ export const READ5_CLAIMS: Claim[] = [
   S('r5-st-2', 'read-strategies', 'Metacognitive processes and strategies let readers examine their understanding and adjust their approach (they transcend the four processes).', [P]),
   K('r5-st-3', 'read-strategies', 'Inference = text clue + background knowledge, taught through think-aloud modelling.', [P], 'Common instructional formula; the framework supports combining text and prior knowledge but does not state this formula.'),
   // earlier doubt in this course
-  U('r5-old-speed', 'read-skill-qualities', 'Official per-grade reading-speed norms (words per minute) for Uzbek primary schools.', [],
-    'Searched on 2026-12-01 (Uzbek-language queries on curriculum and standards); found only secondary articles referring to the 2023 primary curriculum, which could not be opened. No norm is taught; the lesson keeps the wording that the current curriculum sets the norm.'),
+  K('r5-old-speed', 'read-skill-qualities', 'Under the National Curriculum the subject «Ona tili va o‘qish savodxonligi» sets no per-grade words-per-minute requirement; comprehension, not speed, is the main indicator. No per-grade speed norm is taught.', ['r5-gazeta-rtm-2022'],
+    'Resolved 2026-12-12 from a news report of a Republican Education Centre briefing (Feb 2022); the curriculum text itself was not found online. Earlier lesson wording («the curriculum sets a per-grade norm») was corrected. Figures circulating online (e.g. 25–30, 40–50 words) come from older programmes or articles and contradict each other; they are not taught as norms.'),
 ];

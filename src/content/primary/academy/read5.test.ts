@@ -7,6 +7,7 @@ import {
   TRAP, TREE_A_RU, TREE_A_UZ, TREE_B_RU, TREE_B_UZ, TREE_VENN, USE_PCT, USE_TOTAL, WATER, words,
 } from './read5';
 import { READ5_CLAIMS, READ5_SOURCES } from './read5src';
+import { ACADEMY } from './index';
 
 const all = READ5_LESSONS.flatMap((l: RichLesson) => [...l.blocks.flatMap((b) => (b.kind === 'try' ? [b.q] : [])), ...l.check]);
 const open = (id: string) => {
@@ -147,8 +148,13 @@ describe('read5: sources and claims', () => {
     });
     READ5_CLAIMS.filter((c) => c.status !== 'supported').forEach((c) => expect(c.note, c.id).toBeTruthy());
   });
-  it('reading-speed norms are registered as unresolved, not invented', () => {
+  it('reading-speed norms are not invented: no per-grade norm is taught, the claim cites an opened source', () => {
     const c = READ5_CLAIMS.find((x) => x.id === 'r5-old-speed');
-    expect(c?.status).toBe('unresolved');
+    expect(c?.status).not.toBe('supported');
+    expect(c?.sourceIds).toContain('r5-gazeta-rtm-2022');
+    const l = ACADEMY.find((x) => x.id === 'read-skill-qualities')!;
+    const text = JSON.stringify(l.blocks);
+    expect(text).not.toMatch(/me'yorini amaldagi o'quv dasturi belgilaydi/);
+    expect(text).not.toMatch(/(1|2|3|4)-sinf[^"]{0,20}\d+\s*[–-]\s*\d+ so'z/);
   });
 });

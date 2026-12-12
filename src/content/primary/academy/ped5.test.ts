@@ -42,7 +42,7 @@ describe('ped batch 8 lessons', () => {
       expect(s.level, s.id).toBe('reviewed');
       expect(s.url, s.id).toBeTruthy();
       expect(s.sections?.length ?? 0, s.id).toBeGreaterThan(0);
-      expect(s.checkedAt, s.id).toBe('2026-12-01');
+      expect(['2026-12-01', '2026-12-12'], s.id).toContain(s.checkedAt);
     }
   });
   it('every lesson has at least two claims and one supported claim', () => {
