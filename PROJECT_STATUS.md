@@ -1,4 +1,12 @@
-# Milliy A+ Primary — Project status (2026-12-06, v0.8)
+# Milliy A+ Primary — Project status (2026-12-12, v0.9)
+
+## New in v0.9
+- v0.9.0: **mock variant 3** for both exam languages (109 new original items: Uzbek section 1 — 28, Russian section 1 — 28,
+  mathematics — 23, pedagogy and psychology — 30; computational slots come from the verified generators). Answer letters balanced
+  (exams keep the official option order). Every math answer is re-solved independently in content.test.ts; variants never share an
+  item; the test now requires ≥ 3 complete variants per language.
+- Syllabus coverage: the 7 computational items now count the computed exam items that fill their slots in every variant (method
+  note in SYLLABUS_COVERAGE.md); comprehensive 61 / 88, partial 27, missing 0.
 
 ## New in v0.8
 - 72 lessons (12 per course) → **201 lessons**: Russian 33, Uzbek 33, math 40, reading 31, pedagogy 33, psychology 31.

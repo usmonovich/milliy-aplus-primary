@@ -12,6 +12,10 @@ import { BANK_S1_UZ_V2 } from './bank_s1_uz_v2';
 import { BANK_S1_RU_V2 } from './bank_s1_ru_v2';
 import { BANK_S2_V2 } from './bank_s2_v2';
 import { BANK_S3_V2 } from './bank_s3_v2';
+import { BANK_S1_UZ_V3 } from './bank_s1_uz_v3';
+import { BANK_S1_RU_V3 } from './bank_s1_ru_v3';
+import { BANK_S2_V3 } from './bank_s2_v3';
+import { BANK_S3_V3 } from './bank_s3_v3';
 import { generatedExamItems } from './generators';
 import { ACADEMY_QUESTIONS } from './academy';
 
@@ -30,8 +34,9 @@ export const TARGET_VARIANTS = 50;
 /** Exam items in variant order: variant n takes the n-th candidate of every slot. */
 const EXAM_V1 = [...BANK_S1_UZ, ...BANK_S1_RU, ...BANK_S2, ...BANK_S3];
 const EXAM_V2 = [...BANK_S1_UZ_V2, ...BANK_S1_RU_V2, ...BANK_S2_V2, ...BANK_S3_V2];
+const EXAM_V3 = [...BANK_S1_UZ_V3, ...BANK_S1_RU_V3, ...BANK_S2_V3, ...BANK_S3_V3];
 
-export const HAND_WRITTEN: Question[] = [...EXAM_V1, ...EXAM_V2, ...BANK_PRACTICE, ...BANK_PRACTICE2, ...ACADEMY_QUESTIONS];
+export const HAND_WRITTEN: Question[] = [...EXAM_V1, ...EXAM_V2, ...EXAM_V3, ...BANK_PRACTICE, ...BANK_PRACTICE2, ...ACADEMY_QUESTIONS];
 
 /** Full bank: hand-written items + computed items for computational slots. */
 export const BANK: Question[] = [...HAND_WRITTEN, ...generatedExamItems(TARGET_VARIANTS)];

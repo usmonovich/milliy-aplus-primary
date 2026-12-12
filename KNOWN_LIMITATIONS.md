@@ -37,7 +37,7 @@
 - Some sources are Wikipedia articles (marked as such, sections recorded); stronger primary sources are preferred later.
 - Exam format/date: the app defers to UZBMB announcements; reports of a move to paper are from news sites.
 - Syllabus coverage is a mechanical measure (lessons, exam items, checks per item), not a judgement of depth.
-- Mock variants: still 2 per exam language.
+- Mock variants: 3 per exam language since v0.9.0 (target 50). Variant 3 is original, auto-checked content, not reviewed by a teacher.
 - Browser checks used viewport emulation in the in-app browser; no physical iPhone/Android test was performed.
 - Offline mode (fixed in v0.8.6) was verified in headless Microsoft Edge only; iOS Safari service-worker behaviour is not verified.
 - Progress compatibility is tested in Node with an in-memory IndexedDB; real-browser IndexedDB and the pagehide/visibility

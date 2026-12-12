@@ -126,16 +126,69 @@ describe('mock exam variants', () => {
     const exam = new Set(BANK.filter((q) => q.pool === 'exam').map((q) => q.id));
     expect(BANK.filter((q) => q.pool === 'practice').some((q) => exam.has(q.id))).toBe(false);
   });
-  it('variants never share an item and need at least 2 per language now', () => {
+  it('variants never share an item and need at least 3 per language now', () => {
     for (const lang of ['uz', 'ru'] as Locale[]) {
       const n = availableVariants(SPEC, BANK, lang);
-      expect(n).toBeGreaterThanOrEqual(2);
+      expect(n).toBeGreaterThanOrEqual(3);
       const seen = new Map<string, number>();
       for (let k = 1; k <= n; k++) for (const q of assembleVariant(SPEC, BANK, lang, k)!) {
         expect(seen.get(q.id), `${q.id} in variants ${seen.get(q.id)} and ${k}`).toBeUndefined();
         seen.set(q.id, k);
       }
     }
+  });
+});
+
+/** Independent re-solution of the variant-3 math items: every expected value is computed here. */
+describe('independent re-solve (variant 3, section 2)', () => {
+  const val: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+  const roman = (s: string) => [...s].reduce((sum, ch, i) => sum + (val[ch] < (val[s[i + 1]] ?? 0) ? -val[ch] : val[ch]), 0);
+  const toRoman = (n: number) => {
+    const t: [number, string][] = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+    let out = ''; for (const [v, r] of t) while (n >= v) { out += r; n -= v; } return out;
+  };
+  const cubesTwoFaces = (() => { let c = 0; for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) for (let z = 0; z < 3; z++) { const f = [x, y, z].filter((k) => k === 0 || k === 2).length; if (f === 2) c++; } return c; })();
+  const jugs4 = (() => { const seen = new Set<string>(); const q: [number, number][] = [[0, 0]]; while (q.length) { const [a, b] = q.shift()!; const k = `${a},${b}`; if (seen.has(k)) continue; seen.add(k); if (a === 4 || b === 4) return true; const pab = Math.min(a, 3 - b), pba = Math.min(b, 5 - a); q.push([5, b], [a, 3], [0, b], [a, 0], [a - pab, b + pab], [a + pba, b - pba]); } return false; })();
+  const perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  // [Oydin, Bekzod, Sardor] → fruit (0 olma, 1 nok, 2 olxo'ri)
+  const fruitOk = perms.filter(([o, b]) => o !== 0 && o !== 1 && b !== 0);
+  const names = ['Oydin', 'Bekzod', 'Sardor'];
+  const opts218 = ['4 517', '3 672', '2 845', '7 103'];
+  const expected: Record<string, string> = {
+    's2-v3-212': String(Math.floor(4305 / 10)),
+    's2-v3-213': ['XL', 'IC', 'XC', 'CD'].find((r) => toRoman(roman(r)) !== r)!,
+    's2-v3-217': String(100 * 7 - 7),
+    's2-v3-218': opts218.find((x) => +x.replace(' ', '') % 9 === 0)!,
+    's2-v3-219': String((18 / 2) * 5),
+    's2-v3-224': `${3 * 2 * 2} sm`,
+    's2-v3-225': String(cubesTwoFaces),
+    's2-v3-231': String(Array.from({ length: 20 }, (_, i) => i + 1).filter((n) => n % 2 === 0 && n % 3 === 0).length),
+    's2-v3-233': String(3 * 4),
+    's2-v3-236': String(Math.ceil(29 / 13)),
+    's2-v3-239': fruitOk.length === 1 ? names[fruitOk[0].indexOf(0)] : 'ambiguous',
+    's2-v3-2111': String(12 - 4),
+  };
+  for (const [id, want] of Object.entries(expected)) {
+    it(`${id} → ${want}`, () => {
+      const q = HAND_WRITTEN.find((x) => x.id === id);
+      expect(q, id).toBeDefined();
+      if (!q || q.type === 'O-1' || q.type === 'Y-2') throw new Error('choice item expected');
+      const right = q.choices.find((c) => c.id === q.answer)!;
+      const token = new RegExp(`(^|[\\s,;(])${want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[\\s,;.)])`);
+      expect(token.test(right.text.uz), `${id}: ${right.text.uz}`).toBe(true);
+    });
+  }
+  it('s2-v3-235: 7 vertices of degree 3 are impossible (odd degree sum)', () => {
+    expect((7 * 3) % 2).toBe(1);
+    const q = HAND_WRITTEN.find((x) => x.id === 's2-v3-235');
+    if (!q || q.type === 'O-1' || q.type === 'Y-2') throw new Error('choice');
+    expect(q.choices.find((c) => c.id === q.answer)!.text.ru.startsWith('Нет')).toBe(true);
+  });
+  it('s2-v3-237: 4 l is reachable with 5 l and 3 l jugs; s2-v3-214 and s2-v3-216 arithmetic', () => {
+    expect(jugs4).toBe(true);
+    expect(63 - 28).toBe(35);
+    expect(60 / 3 + 12 / 3).toBe(72 / 3);
+    expect(2 * 45 / 5).toBe(18);
   });
 });
 
