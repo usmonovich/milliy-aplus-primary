@@ -47,7 +47,6 @@ export const READ5_SOURCES: Source[] = [
 
 const S = (id: string, lesson: string, claim: string, sourceIds: string[]): Claim => ({ id, lesson, claim, status: 'supported', sourceIds });
 const K = (id: string, lesson: string, claim: string, sourceIds: string[], note: string): Claim => ({ id, lesson, claim, status: 'cautious', sourceIds, note });
-const U = (id: string, lesson: string, claim: string, sourceIds: string[], note: string): Claim => ({ id, lesson, claim, status: 'unresolved', sourceIds, note });
 const P = 'pirls26-ch1-rev';
 
 export const READ5_CLAIMS: Claim[] = [

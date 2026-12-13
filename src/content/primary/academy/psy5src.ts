@@ -31,7 +31,6 @@ export const PSY5_SOURCES: Source[] = [
 
 const S = (id: string, lesson: string, claim: string, sourceIds: string[]): Claim => ({ id, lesson, claim, status: 'supported', sourceIds });
 const C = (id: string, lesson: string, claim: string, sourceIds: string[], note: string): Claim => ({ id, lesson, claim, status: 'cautious', sourceIds, note });
-const U = (id: string, lesson: string, claim: string, sourceIds: string[], note: string): Claim => ({ id, lesson, claim, status: 'unresolved', sourceIds, note });
 
 export const PSY5_CLAIMS: Claim[] = [
   // psy-retrieval

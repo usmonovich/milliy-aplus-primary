@@ -26,7 +26,7 @@ describe('ped batch 9 lessons', () => {
     expect(new Set(all.map((x) => x.id)).size).toBe(all.length);
     for (const x of all) {
       expect(x.id.startsWith('a-pd6-'), x.id).toBe(true);
-      if ('choices' in x) {
+      if (x.type === 'Y-1' || x.type === 'V-Y-1') {
         expect(x.choices.map((c) => c.id), x.id).toContain(x.answer);
         for (const c of x.choices) if (c.id !== x.answer) expect(c.why, `${x.id} ${c.id}`).toBeTruthy();
       }

@@ -3,7 +3,7 @@
 ## v0.9.1 (actual runs)
 | Check | Result |
 |---|---|
-| `tsc --noEmit` | 0 errors |
+| `tsc -b` + `vite build` (same as CI) | 0 errors, build OK |
 | `vitest run --maxWorkers=3` | 18 files, **237 tests passed**, 0 skipped |
 | Content validation | 215 lessons; the 14 new lessons meet the batch-8 strict standard |
 | Near-duplicate audit | threshold unchanged (0.6); 0 collisions (10 new math items were rewritten as different tasks to pass) |
