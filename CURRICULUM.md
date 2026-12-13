@@ -97,13 +97,13 @@ Uzbek — unli va undoshlar; bo'g'in, ko'chirish va urg'u; so'z tarkibi (o'zak v
 4. (done in v0.6.2) Pedagogy 6 lessons; psychology 6 lessons. The 36-lesson brief is complete (69 lessons).
 5. (done in v0.7) 60 lessons, 10 per course.
 7. (done in v0.8) 72 lessons; earlier proposals not yet written are kept below.
-8. **Continuation point (v0.9 proposal):** cover the 30 partial syllabus items in SYLLABUS_COVERAGE.md first (add exam items
-   and lessons where "single lesson" or "no exam items"); then still-unwritten planned topics: math — TIMSS-style items,
+8. (done in v0.9.1) all 88 syllabus items comprehensive: 9 second math lessons, 5 second pedagogy lessons (215 lessons).
+9. **Continuation point (v0.10 proposal):** still-unwritten planned topics: math — TIMSS-style items,
    matrix method as its own lesson, non-standard problems, area-unit drills; reading — grade-by-grade reading tasks; Russian —
    individual orthography rules (о/ё after sibilants, double consonants), text types; Uzbek — frazeologizmlar, so'z birikmasi
    turlari, nutq uslublari; pedagogy — classroom management techniques, assessment of oral answers, working with parents of
    children with special needs; psychology — speech development, family factors, intrinsic/extrinsic motivation in depth.
-   Resolve the 4 unresolved claims (CONTENT_SOURCES.md). Mock variants 3+ remain the largest exam-practice gap.
+   The 4 unresolved claims were closed in v0.9.1. Mock variants 4+ remain the largest exam-practice gap.
 6. Next batch (proposal, v0.7, kept for reference): math — decimals, ratio/proportion, graphs method, weighing/pouring, matrix method, TIMSS;
    reading — teaching tasks per grade, text types for PIRLS practice; Russian — orthoepy, punctuation in complex sentences,
    connected speech, word formation; Uzbek — undalma, kirish so'z, qo'shma gap, nutq madaniyati, orfoepiya; pedagogy — dynamic

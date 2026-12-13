@@ -1,4 +1,20 @@
-# Milliy A+ Primary — Test report (v0.8.6, 2026-12-06)
+# Milliy A+ Primary — Test report (v0.9.1, 2026-12-13)
+
+## v0.9.1 (actual runs)
+| Check | Result |
+|---|---|
+| `tsc --noEmit` | 0 errors |
+| `vitest run --maxWorkers=3` | 18 files, **237 tests passed**, 0 skipped |
+| Content validation | 215 lessons; the 14 new lessons meet the batch-8 strict standard |
+| Near-duplicate audit | threshold unchanged (0.6); 0 collisions (10 new math items were rewritten as different tasks to pass) |
+| Source/claim registry | 208 sources (94 reviewed / 75 accessed / 39 listed); 250 claims (174 supported / 76 cautious / 0 unresolved) |
+| Syllabus coverage | 88 / 88 comprehensive, 0 partial, 0 missing |
+
+Note on the test runner: with default parallelism on the build machine, 10 tests that dynamically import the whole content
+graph exceeded the 5 s default timeout (each passes in about 2 s when run alone). The timeout was **not** raised; the suite
+was run with 3 workers and passed in full. No physical iPhone or Android device was tested; see IPHONE_TEST_CHECKLIST.md.
+
+# Earlier: v0.8.6, 2026-12-06
 
 All results below are from actual runs. Automated checks are not an expert review by a qualified teacher.
 

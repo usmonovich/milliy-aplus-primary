@@ -1,4 +1,16 @@
-# Milliy A+ Primary — Project status (2026-12-12, v0.9)
+# Milliy A+ Primary — Project status (2026-12-13, v0.9.1)
+
+## New in v0.9.1
+- **Syllabus coverage 88 / 88 comprehensive** (was 61 after v0.9.0; partial 0, missing 0 — mechanical measure, see SYLLABUS_COVERAGE.md).
+  14 second lessons for items that had one lesson: mathematics 9 (counting and Roman numerals, mental strategies, lines and circle,
+  nets and surface, Venn and knights/knaves, trees and graphs, tables and working backwards, pigeonhole and weighing, sequences) and
+  pedagogy 5 (interactive methods in cases, digital hygiene with families, emergency drills, values through clubs, rubric data for
+  diagnosis and tiered support). Total **215 lessons**. Every new math answer is re-solved independently in math6.test.ts.
+- The 4 open source questions are closed (claims: 0 unresolved). Reading lessons no longer state per-grade reading-speed norms;
+  grade 1–4 assessment rests on regulation VM 140 band 33¹ without inventing a point scale.
+- IPHONE_TEST_CHECKLIST.md: manual steps for home-screen install, offline mode and progress persistence. **No physical iPhone was tested.**
+- All content is automatically checked only; none of it is reviewed by a qualified teacher.
+
 
 ## New in v0.9
 - v0.9.0: **mock variant 3** for both exam languages (109 new original items: Uzbek section 1 — 28, Russian section 1 — 28,

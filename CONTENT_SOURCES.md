@@ -5,8 +5,8 @@ Levels: **listed** — catalogue entry only (title known, text not read); **acce
 never counts as reviewed. "Supports" = the source backs at least one registered *supported* claim.
 No source review is an expert review.
 
-Totals: 182 sources — reviewed 71, accessed 72, listed 39.
-Claim registry (started v0.8): 213 claims — supported 152, cautious 61, unresolved 0.
+Totals: 208 sources — reviewed 94, accessed 75, listed 39.
+Claim registry (started v0.8): 250 claims — supported 174, cautious 76, unresolved 0.
 
 ## Unresolved and cautious claims
 | Claim | Lesson | Status | Claim | Note |
@@ -72,6 +72,21 @@ Claim registry (started v0.8): 213 claims — supported 152, cautious 61, unreso
 | p5-old-ad1 | psy-adaptation | cautious | Stage durations of first-grade adaptation (orientation 2–3 weeks, etc.) are a convention of manuals, not a norm. | Bezrukikh gives about 1.5–2 months for physiological and about 3–4 weeks for psychological adaptation, up to half a year or a year for often-ill children; the three-stage timings are not hers. Correct |
 | p5-old-fa1 | psy-fatigue | cautious | Lesson work-capacity phases (warm-up, optimum, decline) are a school-hygiene description, not measured norms. | Phases are widely taught in school hygiene manuals; no reviewed source gives exact minutes. Taught as typical pattern. |
 | p5-old-fa3 | psy-fatigue | cautious | A 1–2 minute dynamic pause is a practical convention, not an evidence-based dose. | Reviews found benefits after ≥5 min intense or >10 min moderate breaks; 1–2 minutes is not tested. Correction wording supplied in the report. |
+| m6-nc-2 | math-counting-roman | cautious | Roman numerals: I 1, V 5, X 10, L 50, C 100, D 500, M 1000; a smaller symbol before a larger one is subtracted only in IV, IX, XL, XC, CD, CM; I, X, C, M repeat | Article body seen only in an automatic summary, so marked cautious; every Roman numeral in the lesson is re-checked by a canonical converter in math6.test.ts. |
+| m6-nc-3 | math-counting-roman | cautious | Stages of forming the number concept in grade 1 (comparing groups by pairing, counting objects, the last number word gives the quantity, ordinal vs cardinal use | General methodological sequence; the source (summary only) supports one-to-one correspondence and the ordinal/cardinal distinction, not a prescribed order of stages. |
+| m6-ms-2 | math-mental-strategies | cautious | Dividing a two-digit number by splitting it into convenient addends (72 : 3 = (60 + 12) : 3) and compensation (99·7 = 100·7 − 7) follow from these laws. | Division by parts uses (a + b) : c = a : c + b : c, the distributive law read for division; derivation shown in the lesson, all numbers re-checked in tests. |
+| m6-lc-2 | math-lines-circle | cautious | n points on a line determine n(n − 1)/2 segments; diameter = 2·radius; a line and a circle have 0, 1 or 2 common points. | The counting formula is derived in the lesson (each pair of points gives one segment) and checked by enumeration in tests; circle facts come from a source opened earlier (not reviewed). |
+| m6-ns-2 | math-nets-surface | cautious | Painted cube n×n×n cut into unit cubes: 8 with three painted faces, 12(n − 2) with two, 6(n − 2)² with one, (n − 2)³ with none. | Derived in the lesson from the cube structure (8 vertices, 12 edges, 6 faces); verified by brute force for n = 2…6 in math6.test.ts. |
+| m6-ns-3 | math-nets-surface | cautious | Unit conversions used in measurement tasks: 1 m = 100 cm, 1 kg = 1000 g, 1 t = 1000 kg, 1 L = 1 dm³. | Standard metric relations; only the litre page was opened (not reviewed). Conversions are re-computed in tests. |
+| m6-tg-3 | math-trees-graphs | cautious | In a round robin of n teams there are n(n − 1)/2 games (edges of a complete graph). | Derived in the lesson from the degree sum (each of n vertices has degree n − 1); verified by enumeration in tests. |
+| m6-tb-2 | math-table-backward | cautious | Working backward: undo the operations in reverse order with inverse operations (+ ↔ −, · ↔ :). | Standard olympiad strategy named in the exam specification; no separate method source was reviewed (the ru Wikipedia page does not exist). Every backward computation is re-run forward in tests. |
+| m6-sq-2 | math-sequences | cautious | Recognising a rule: compare neighbouring terms (differences, then ratios, then second differences or alternating rules) and check the rule on every given term. | Method advice; the second-difference step goes beyond the reviewed sections. All sequence answers are recomputed in tests. |
+| p6-ic-4 | ped-interactive-cases | cautious | The "notice – diagnose – adjust – check" routine for problems during interactive work is a teaching heuristic of this course, not an official procedure. | Item 1.3.1 and 3.4.3 name the topics only; the routine is worded as advice and built on all-student response and hinge questions from the reviewed Wiliam source. |
+| p6-df-2 | ped-digital-family | cautious | Epstein's framework names six types of family involvement: parenting, communicating, volunteering, learning at home, decision making, collaborating with the com | Type names agree across several secondary summaries; Epstein's primary text was not read, so only the names are taught, without definitions attributed to her. |
+| p6-df-3 | ped-digital-family | cautious | No numeric screen-time norm for primary pupils is taught; advice to families is framed as agreed family rules, privacy and co-use. | Only headings of the UNICEF hub were visible (healthy digital habits, privacy checklist, sharenting); no limits were read, so none are stated. |
+| p6-ed-3 | ped-emergency-drills | cautious | In Uzbekistan the single emergency number 112 operates nationwide; the school's own evacuation plan and instructions of the authorities take precedence over any | 112 is taken from a news report (accessed); evacuation details are general practice and the lesson defers to the school plan. |
+| p6-vc-3 | ped-values-clubs | cautious | Praise-and-reward programmes aimed at quick behavioural results are criticised; the lesson favours values practised in real joint activity and reflection. | The criticism of quick-result programme styles is in the reviewed source; the recommendation to embed values in club activity is a reasoned teaching position, not a research finding. |
+| p6-rd-3 | ped-rubric-diagnosis | cautious | Reading a class profile by rubric criterion and grouping pupils by the lowest criterion is a practical heuristic; the "about a third of the class" threshold for | No source sets such a threshold; it is labelled as a rule of thumb in the lesson. |
 
 ## Sources
 | Id | Title | Kind | Sections reviewed | Checked | Supports |
@@ -147,6 +162,29 @@ Claim registry (started v0.8): 213 claims — supported 152, cautious 61, unreso
 | dalysmith2018 | Systematic review of acute physically active learning and classroom movement breaks (BMJ Open Sport Exerc Med, | international | Abstract (Results, Conclusion); What are the new findings?; Classroom movement b | 2026-12-01 | yes |
 | bezrukikh-rg2021 | Как родители могут помочь первоклашке в первые учебные месяцы | textbook | Paragraphs on physiological vs psychological adaptation (1,5–2 months; 3–4 weeks | 2026-12-01 | cited |
 | davydov-ud | Состояние и проблемы исследований учебной деятельности (в сб. «Школа Давыдова», psyjournals.ru) | textbook | Paragraphs on the components of learning activity (needs, motives, tasks, action | 2026-12-01 | yes |
+| m6-positional-ru | Википедия: Позиционная система счисления | textbook | Вводная часть; «История» (вавилонская 60-ричная система, майя — 20-ричная, индий | 2026-12-12 | yes |
+| m6-distrib-ru | Википедия: Дистрибутивность (распределительный закон) | textbook | Вводная часть (левая и правая дистрибутивность умножения относительно сложения;  | 2026-12-12 | yes |
+| m6-commut-ru | Википедия: Коммутативность (переместительный закон) | textbook | Весь текст статьи: определение x∘y = y∘x; сложение и умножение чисел коммутативн | 2026-12-12 | yes |
+| m6-assoc-ru | Википедия: Ассоциативность (сочетательный закон) | textbook | Весь текст статьи: определение (x∘y)∘z = x∘(y∘z); сложение и умножение ассоциати | 2026-12-12 | yes |
+| m6-line-ru | Википедия: Прямая | textbook | «Свойства прямой в евклидовой геометрии»: через любую точку — бесконечно много п | 2026-12-12 | yes |
+| m6-segment-ru | Википедия: Отрезок | textbook | «Отрезок в геометрии» (определение: две точки прямой и все точки между ними; обо | 2026-12-12 | yes |
+| m6-net-ru | Википедия: Развёртка многогранника | textbook | Вводная часть (развёртка — набор многоугольников, равных граням, с указанием скл | 2026-12-12 | yes |
+| m6-cube-ru | Википедия: Куб | textbook | Вводная часть (поверхность из шести квадратов); карточка «Количественные данные» | 2026-12-12 | yes |
+| m6-venn-ru | Википедия: Диаграмма Венна | textbook | Вводная часть (все возможные отношения множеств; универсальное множество — прямо | 2026-12-12 | yes |
+| m6-incexc-ru | Википедия: Формула включений-исключений | textbook | «Формулировка» (в терминах множеств: /A∪B/ = /A/ + /B/ − /A∩B/ и общая формула д | 2026-12-12 | yes |
+| m6-knights-en | Wikipedia: Knights and Knaves | textbook | Lead (knights always tell the truth, knaves always lie; R. Smullyan, 1978; such  | 2026-12-12 | yes |
+| m6-product-ru | Википедия: Правило умножения (комбинаторика) | textbook | Вводная часть («правило И»: n способов выбрать A и m способов выбрать B — n·m сп | 2026-12-12 | yes |
+| m6-dirichlet-ru | Википедия: Принцип Дирихле (комбинаторика) | textbook | Вводная часть (кролики и клетки); «Другие формулировки» и «Доказательство» (обоб | 2026-12-12 | yes |
+| m6-arith-ru | Википедия: Арифметическая прогрессия | textbook | Вводная часть (определение, разность d); «Свойства»: «Общий член» (a_n = a_1 + ( | 2026-12-12 | yes |
+| m6-geom-ru | Википедия: Геометрическая прогрессия | textbook | «Описание» (b_1 ≠ 0, каждый член — предыдущий, умноженный на q ≠ 0; b_n = b_1·q^ | 2026-12-12 | yes |
+| ped6-jigsaw-wiki | Wikipedia: Jigsaw (teaching technique) | textbook | History (E. Aronson, 1971, Austin, Texas; mixed groups, interdependence); proced | 2026-12-12 | yes |
+| ped6-tps-wiki | Wikipedia: Think-pair-share | textbook | Lead (F. Lyman, University of Maryland, 1987); Process (question, individual thi | 2026-12-12 | yes |
+| ped6-medialit-wiki | Wikipedia: Media literacy | textbook | Lead and definition (access, analyze, evaluate, create; reflect and act ethicall | 2026-12-12 | yes |
+| ped6-rti-wiki | Wikipedia: Response to Intervention | textbook | Description; Assessment and Intervention (Tier 1 core differentiated instruction | 2026-12-12 | yes |
+| ped6-formative-wiki | Wikipedia: Formative assessment | textbook | Definition; Origin of the term; Versus summative assessment; Strategies (goals,  | 2026-12-12 | yes |
+| ped6-chared-wiki | Wikipedia: Character education | textbook | Lead (umbrella term; T. Lickona: deliberate effort to develop virtues good for t | 2026-12-12 | yes |
+| ped6-extracur-wiki | Wikipedia: Extracurricular activity | textbook | Lead (activity outside the normal curriculum, voluntary, little academic credit) | 2026-12-12 | yes |
+| ped6-shakeout | Great ShakeOut: Drop, Cover, and Hold On | international | "Drop, Cover, and Hold On!"; "Why Drop, Cover, and Hold On?"; "Wherever you are, | 2026-12-13 | yes |
 | spec2026 | Boshlang'ich ta'lim o'qituvchilarining bilim daraja va kasbiy mahoratini aniqlash bo'yicha test varianti tafsi | official | — | 2026-11-24 | cited |
 | demo2026 | Namunaviy test varianti (UZBMB, 30.10.2026) — format reference only, items not reproduced | official | — | 2026-11-24 | — |
 | res411 | Vazirlar Mahkamasining 2026-yil 29-iyuldagi 411-son qarori (Milliy sertifikat berish tizimini takomillashtiris | law | — | 2026-11-24 | — |
@@ -194,7 +232,7 @@ Claim registry (started v0.8): 213 claims — supported 152, cautious 61, unreso
 | ped4-who2020 | World Health Organization 2020 guidelines on physical activity and sedentary behaviour (Br J Sports Med 54:145 | international | — | 2026-11-25 | cited |
 | ped4-aasm2016 | Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the American Academy of Sleep  | international | — | 2026-11-25 | cited |
 | ped4-unicef-online | How to keep your child safe online (UNICEF Parenting) | international | — | 2026-11-25 | cited |
-| ped4-sift | SIFT (The Four Moves): Stop, Investigate the source, Find better coverage, Trace claims | textbook | — | 2026-11-25 | cited |
+| ped4-sift | SIFT (The Four Moves): Stop, Investigate the source, Find better coverage, Trace claims | textbook | — | 2026-11-25 | yes |
 | ped4-pblworks | Gold Standard PBL: Essential Project Design Elements | textbook | — | 2026-11-25 | cited |
 | ped4-jigsaw | The Jigsaw Classroom (jigsaw.org): history and steps of the technique | textbook | — | 2026-11-25 | cited |
 | ped4-epstein | Six Types of Parental Involvement (Epstein's framework) | textbook | — | 2026-11-25 | cited |
@@ -219,6 +257,9 @@ Claim registry (started v0.8): 213 claims — supported 152, cautious 61, unreso
 | uz5-wiki-kochirma | O'zbekcha Vikipediya: «Ko'chirma gap» maqolasi | textbook | — | 2026-12-01 | cited |
 | madigan-kim2020 | Does teacher burnout affect students? A systematic review of its association with academic achievement and stu | international | — | 2026-12-12 | cited |
 | roorda2017 | Affective Teacher–Student Relationships and Students' Engagement and Achievement: A Meta-Analytic Update (Scho | international | — | 2026-12-01 | cited |
+| m6-roman-ru | Википедия: Римские цифры (оглавление открыто; текст статьи доступен только в автоматическом пересказе) | textbook | — | 2026-12-12 | cited |
+| m6-natural-ru | Википедия: Натуральное число (оглавление открыто; раздел «История» доступен только в автоматическом пересказе) | textbook | — | 2026-12-12 | cited |
+| ped6-unicef-digital | Digital parenting (UNICEF Parenting hub page; only card titles and blurbs were visible, no article text read) | international | — | 2026-12-12 | cited |
 | mygov1526 | my.gov.uz — xizmat 1526 (ro'yxatdan o'tish) | official | — | — | — |
 | law637 | O'zbekiston Respublikasining «Ta'lim to'g'risida»gi Qonuni (O'RQ-637) | law | — | — | — |
 | imlo | O'zbek tilining asosiy imlo qoidalari (lotin yozuvi) | law | — | — | cited |
